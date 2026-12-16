@@ -1,0 +1,40 @@
+{
+  "full": true,
+  "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922",
+  "candidates": 39945,
+  "by_order": {
+    "4": 38904,
+    "2": 1032,
+    "0": 9
+  },
+  "basis": 201,
+  "basis_by_order": {
+    "4": 141,
+    "2": 56,
+    "0": 4
+  },
+  "enumeration_s": 17.74116750000394,
+  "initialization_s": 0.25536409999767784,
+  "lookup_s": 128.28229450000072,
+  "substitution_s": 8.38859290000255,
+  "candidate_reduction_s": 136.67088740000327,
+  "candidate_wall_s": 158.54602670000168,
+  "distinct_images": 1743,
+  "missing_images": 0,
+  "extra_with_dependencies": 0,
+  "image_reload_s": 0.0,
+  "extra_reduction_s": 0.0,
+  "image_preparation_s": 0.05037589999847114,
+  "projection_with_group_and_rank_checks_s": 1.1248033000010764,
+  "through_projection_s": 159.7348678000053,
+  "equal_mass_rank": 201,
+  "peak_rss_bytes": null,
+  "sqlite_bytes": 10522624,
+  "verified_columns": 39945,
+  "validation_s": 31.04653849999886,
+  "same_basis_and_p_basis": true,
+  "storage_excluding_report_bytes": 38417455,
+  "parents": 61,
+  "basis_sha256": "b4663fa6f24edcf4dde9158680a121c99ef66776759fb066e077a31a1fb41bcb",
+  "reductions_sha256": "8b575f9697b0cf61245cd9baf3053bef05f6b98ad27cc4a9be462a10164540f8"
+}

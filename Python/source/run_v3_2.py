@@ -8,7 +8,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parents[2]
-# Dependencies are installed in the active Python environment.
+
 sys.path.insert(0, str(HERE / 'arithmetic_snapshot'))
 import strategy_bprime as bp
 import build_bounded_four_point as b

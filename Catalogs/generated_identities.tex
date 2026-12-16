@@ -1,0 +1,812 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.83in,headheight=14pt,headsep=15pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173F59}
+\definecolor{linegray}{HTML}{B5C7D0}
+\hypersetup{pdftitle={Tensor identities for three to six external particles},pdfauthor={Ming-Lei Xiao}}
+\newcommand{\NF}{\operatorname{NF}}
+\newcommand{\LM}{\operatorname{LM}}
+\newcommand{\an}[2]{\langle #1\,#2\rangle}
+\newcommand{\sq}[2]{[#1\,#2]}
+\newcommand{\pp}[3]{\langle #1|p_{#2}|#3]}
+\newcommand{\bb}[1]{\boldsymbol{#1}}
+\newcommand{\ab}[2]{\langle\bb{#1}\bb{#2}\rangle}
+\newcommand{\sbk}[2]{[\bb{#1}\bb{#2}]}
+\newcommand{\sa}[3]{[\bb{#1}|#2|\bb{#3}\rangle}
+\newcommand{\asq}[3]{\langle\bb{#1}|#2|\bb{#3}]}
+\newcommand{\TT}[2]{\operatorname{tr}(p_{#1}\bar p_{#2})}
+\newcommand{\idhead}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\topic}[1]{\gdef\currenttopic{#1}}
+\newcommand{\currenttopic}{Identity families}
+\newcommand{\pagetitle}[1]{\par\noindent{\sffamily\Large\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\jump}[2]{\hyperlink{#1}{\textcolor{ink}{#2}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} MASSIVE AMPLITUDES\quad / \quad SUPPLEMENTAL MATERIAL}
+\fancyhead[R]{\small\sffamily\color{ink}\currenttopic}
+\fancyfoot[L]{\footnotesize\sffamily\jump{overview}{Families}\qquad\jump{index}{Catalog index}\qquad\jump{worked}{Open indices}\qquad\jump{expanded}{Expanded identities}}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\hypertarget{overview}{}\pdfbookmark[0]{Generic identities}{families}
+\pagetitle{Tensor identities for three to six external particles}
+The four catalogs contain 406 original rules and 68 generated rules. We group rules by their underlying identities, independently of the leading monomial or any subsequent reduction. Labels run from $1$ to $n$. The \jump{index}{index on page 3} maps each choice of labels to the catalog. The expanded list gives the polynomial for every generated parent.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}crrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Original}&\multicolumn{5}{c}{Generated}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+$n$ & Momentum & Schouten & Scalar & $C^\pm$ & $F$ & $D$ & Subtotal & Total\\
+\midrule
+3&9&12&1&0&1&0&2&23\\
+4&16&38&1&2&4&0&7&61\\
+5&25&90&1&4&9&6&20&135\\
+6&36&180&1&6&16&16&39&255\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\idhead{Original identities}
+For each ordered pair $(i,j)$, including $i=j$, momentum conservation gives
+\begin{equation}
+  \mathsf M_{ij}^{IJ}=\sum_{k=1}^n
+      \langle\bb{i}^{I}|p_k|\bb{j}^{J}]=0 .
+  \tag{M}
+\end{equation}
+Write $(ij)_+=\ab{i}{j}$ and $(ij)_-=\sbk{i}{j}$. For either chirality $\chi$,
+\begin{equation}
+ \mathsf S^\chi_{ijkl}=(ij)_\chi(kl)_\chi-(ik)_\chi(jl)_\chi+(il)_\chi(jk)_\chi=0 .
+ \tag{S}
+\end{equation}
+Use one sorted label tuple for each multiplicity pattern $(1,1,1,1)$, $(2,1,1)$ or $(2,2)$. Repeated labels in (M) and (S) carry distinct slots. Both same-leg brackets equal $m_i\epsilon^{IJ}$. The number of original rules is $n^2+2[\binom n4+n\binom{n-1}2+\binom n2]$.
+
+\idhead{Generated identities}
+In the formulas below, repeated free indices on a leg are symmetrized. The \jump{worked}{open-index examples} explain how the original slots enter a further contraction. Choose distinct labels $u,v$ and set
+\[
+ K=\sum_{k\ne u,v}p_k=-(p_u+p_v),\quad Q_j=K-p_j,\qquad
+ A=\ab{u}{v},\quad B=\sbk{u}{v}.
+\]
+The catalog uses $(u,v)=(1,2)$. Squaring $p_u=-\sum_{i\ne u}p_i$ gives one scalar identity,
+\begin{equation}
+ m_u^2-\sum_{i\ne u}m_i^2-\sum_{\substack{i<j\\i,j\ne u}}\TT{i}{j}=0 .
+ \tag{T}
+\end{equation}
+For the two cubic families write $X=m_vA+m_uB$ and $Y=m_uA+m_vB$. Then
+\begin{equation}
+\begin{aligned}
+ C_j^+&=\ab{v}{j}\sa{u}{K}{u}+A\sa{u}{K}{j}-Y\ab{u}{j}=0 ,\\
+ C_j^-&=\sbk{v}{j}\asq{u}{K}{u}+B\asq{u}{K}{j}-X\sbk{u}{j}=0 .
+\end{aligned}\tag{C}
+\end{equation}
+For $j\ne u,v$, these follow by substituting $K=-(p_u+p_v)$ and applying Schouten on the two slots of leg $v$. The catalog includes $j=4,\ldots,n$ for each chirality.
+
+\newpage
+\topic{The families F and D}
+\pagetitle{Two identities with free particle labels}
+\idhead{An ordered pair of labels}
+Let $a,b$ range independently over the labels other than $u,v$. The two labels may coincide. To separate the endpoint mass terms, define
+\begin{align*}
+ W_{ab}={}&X\sbk{u}{a}\ab{v}{b}+Y\ab{u}{b}\sbk{v}{a}\\
+          &+m_b A\sbk{u}{a}\sbk{v}{b}+m_a B\ab{u}{b}\ab{v}{a}.
+\end{align*}
+One identity then accounts for every ordered pair,
+\begin{equation}
+ F_{ab}= A\sbk{u}{a}\sa{v}{Q_b}{b}
+       + B\ab{u}{b}\asq{v}{Q_a}{a}-W_{ab}=0 .
+ \tag{F}
+\end{equation}
+To see the cancellation, put $H=\sa{v}{p_u}{v}=-\asq{v}{p_u}{v}$. Momentum conservation and Schouten give
+\begin{align*}
+ A\sa{v}{K}{b}&=X\ab{v}{b}-H\ab{u}{b},\\
+ B\asq{v}{K}{a}&=Y\sbk{v}{a}+H\sbk{u}{a}.
+\end{align*}
+Multiply the first line by $\sbk{u}{a}$ and the second by $\ab{u}{b}$. The $H$ terms cancel. Splitting $K=Q_b+p_b$ in the first line gives $\sa{v}{p_b}{b}=-m_b\sbk{v}{b}$. The other endpoint gives $\asq{v}{p_a}{a}=-m_a\ab{v}{a}$. This yields (F).
+
+At three points $a=b=3$ and $Q_3=0$. The six mass terms in $W_{33}=0$ give P22. At higher multiplicity $Q_3$ contains the remaining momenta. The same instance of (F) gives P57, P120 and P223 at four, five and six points, respectively.
+
+\idhead{A second angle bracket}
+Multiply (F) by $\ab{t}{j}$ and apply Schouten to the first product,
+\[
+ \sa{v}{Q_b}{b}\ab{t}{j}
+ =\sa{v}{Q_b}{t}\ab{b}{j}+\sa{v}{Q_b}{j}\ab{t}{b}.
+\]
+This gives a single formula for the degree-five family,
+\begin{equation}
+\begin{aligned}
+ D_{ab;tj}={}&A\sbk{u}{a}
+ \bigl(\sa{v}{Q_b}{t}\ab{b}{j}+\sa{v}{Q_b}{j}\ab{t}{b}\bigr)\\
+ &+\ab{t}{j}\bigl(B\ab{u}{b}\asq{v}{Q_a}{a}-W_{ab}\bigr)=0 .
+\end{aligned}\tag{D}
+\end{equation}
+The catalog uses $b=3$, $a=3,\ldots,n$, $t=1,2$ and $j=5,\ldots,n$. This includes $a=b$ and $a=j$. For instance, at five points $(a,b;t,j)=(3,3;1,5)$ gives P130 with $Q_3=p_4+p_5$.
+The unexpanded product $\ab{t}{j}F_{ab}$ is simply an application of (F). In (D) the first two terms no longer share that bracket. The resulting primitive remainders account for all $2(n-2)(n-4)$ degree-five rules at $n=5,6$.
+
+\idhead{Scope}
+All identities above are written without an orientation. The index counts only the label choices represented in the four catalogs. The families do not assert completeness for arbitrary $n$ or closure under every contraction of open indices.
+
+\newpage
+\topic{Catalog index}
+\hypertarget{index}{}\pdfbookmark[0]{Catalog index}{indexmark}
+\pagetitle{From particle labels to catalog IDs}
+Each catalog starts at P0. For the $n^2$ momentum identities, $(i,j)$ has index $n(i-1)+j-1$. The Schouten identities follow in two blocks, angle before square, in lexicographic order of the sorted particle tuple within each block.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}cllll@{}}
+\toprule
+$n$ & Momentum & Angle Schouten & Square Schouten & Scalar\\
+\midrule
+3 & P0--P8 & P9--P14 & P15--P20 & \jump{n3P21}{P21}\\
+4 & P0--P15 & P16--P34 & P35--P53 & \jump{n4P54}{P54}\\
+5 & P0--P24 & P25--P69 & P70--P114 & \jump{n5P115}{P115}\\
+6 & P0--P35 & P36--P125 & P126--P215 & \jump{n6P216}{P216}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\idhead{Cubic and ordered-pair families}
+For $C_j^\pm$ increase $j$ from 4 to $n$ in each column. Order the pairs $(a,b)$ lexicographically. The index of $F_{ab}$ is that of $F_{33}$ plus $(a-3)(n-2)+(b-3)$. Each range below links to its first identity.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}cllll@{}}
+\toprule
+$n$ & $C_j^+$ & $C_j^-$ & $F_{ab}$ & $(a,b)$\\
+\midrule
+3 & --- & --- & \jump{n3P22}{P22} & $(3,3)$\\
+4 & \jump{n4P55}{P55} & \jump{n4P56}{P56} & \jump{n4P57}{P57--P60} & $\{3,4\}^2$\\
+5 & \jump{n5P116}{P116--P117} & \jump{n5P118}{P118--P119} & \jump{n5P120}{P120--P128} & $\{3,4,5\}^2$\\
+6 & \jump{n6P217}{P217--P219} & \jump{n6P220}{P220--P222} & \jump{n6P223}{P223--P238} & $\{3,4,5,6\}^2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\idhead{Degree-five family}
+For $D_{a3;tj}$ each column specifies $(t,j)$. Only active IDs are shown. Each links to its polynomial.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}c cc cccc@{}}
+\toprule
+&\multicolumn{2}{c}{$n=5$}&\multicolumn{4}{c}{$n=6$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+$a$ & $(1,5)$ & $(2,5)$ & $(1,5)$ & $(1,6)$ & $(2,5)$ & $(2,6)$\\
+\midrule
+3 & \jump{n5P130}{P130} & \jump{n5P131}{P131} & \jump{n6P240}{P240} & \jump{n6P241}{P241} & \jump{n6P242}{P242} & \jump{n6P243}{P243}\\
+4 & \jump{n5P133}{P133} & \jump{n5P134}{P134} & \jump{n6P245}{P245} & \jump{n6P246}{P246} & \jump{n6P247}{P247} & \jump{n6P248}{P248}\\
+5 & \jump{n5P135}{P135} & \jump{n5P136}{P136} & \jump{n6P249}{P249} & \jump{n6P250}{P250} & \jump{n6P251}{P251} & \jump{n6P252}{P252}\\
+6 & --- & --- & \jump{n6P253}{P253} & \jump{n6P254}{P254} & \jump{n6P255}{P255} & \jump{n6P256}{P256}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\idhead{Exact comparison}
+To match the formulas to the saved symmetric projections, the script compares primitive polynomials in brackets and masses. It uses the original rules for (C) and (F) and rules of degree at most four for (D). Each of the 68 substitutions matches a distinct generated parent.
+
+Run \texttt{python Python/check\_generated\_identities.py} from the supplement root to check both the original and generated rules. The file \texttt{Catalogs/generated\_identity\_index.json} lists each generated ID with its labels. In (D), $b=3$ is implicit.
+
+\newpage
+\topic{Open indices}
+\hypertarget{worked}{}\pdfbookmark[0]{Worked examples}{workedmark}
+\pagetitle{Contraction contexts at four points}
+The following examples retain explicit slots where a symmetric projection alone would lose information. The arrows below describe steps in the construction. They do not distinguish families in the index.
+
+\emph{A contracted leading term that reduces.} Take $X=\mathsf M_{32}$ and $Y=\mathsf S^{\rm s}_{1123}$, with potential LMs $x=\pp{\boldsymbol3}{1}{\boldsymbol2}$ and $y=\sq{\boldsymbol1}{\boldsymbol2}\sq{\boldsymbol1}{\boldsymbol3}$. The two particle-1 indices in $y$ are kept distinct until the contractions are assigned. The monomials share $\sq{\boldsymbol1}{\boldsymbol2}$. Its leg-1 contraction in $x$ is inherited. Leaving the leg-3 indices open gives the minimal common contraction $H_0$. Joining them gives its descendant $H_1$,
+\begin{equation}
+	H_0=\sq{\boldsymbol1}{\boldsymbol3}\pp{\boldsymbol3}{1}{\boldsymbol2},\qquad H_1=[\boldsymbol1|p_3\bar p_1|\boldsymbol2].
+\end{equation}
+Write $\mathcal C_i(P,Q)$ for the product of $P$ and $Q$ with the indicated free indices on leg $i$ contracted. Subscript $0$ leaves the product uncontracted, and $1,3$ contracts both pairs. For each $H_i$, put a hat on the contracted identity after holding $H_i$ fixed, preparing the other terms through its layer, checking that $H_i$ leads, and setting its coefficient to one. The $S$-polynomial is the difference of these two prepared identities. The arrow gives its reduction by the rules already in hand, with the leading term written first.
+\begin{align}
+	S_{H_0}\equiv{}&\widehat{\mathcal C}_1(\an{\boldsymbol3}{\boldsymbol1},Y)-\widehat{\mathcal C}_0(\sq{\boldsymbol1}{\boldsymbol3},X)\nonumber\\
+	\longrightarrow{}&\sq{\boldsymbol1}{\boldsymbol2}[\boldsymbol3|p_2|\boldsymbol3\rangle-\sq{\boldsymbol1}{\boldsymbol3}[\boldsymbol2|p_4|\boldsymbol3\rangle+\sq{\boldsymbol1}{\boldsymbol2}[\boldsymbol3|p_4|\boldsymbol3\rangle\nonumber\\
+	&+m_2\sq{\boldsymbol1}{\boldsymbol3}\an{\boldsymbol2}{\boldsymbol3}+m_1\an{\boldsymbol1}{\boldsymbol3}\sq{\boldsymbol2}{\boldsymbol3}+m_3\sq{\boldsymbol1}{\boldsymbol3}\sq{\boldsymbol2}{\boldsymbol3}=0,\label{eq:four-overlap-spoly-H0}\\
+	S_{H_1}\equiv{}&\widehat{\mathcal C}_3(\sq{\boldsymbol1}{\boldsymbol3},X)-\widehat{\mathcal C}_{1,3}(\an{\boldsymbol3}{\boldsymbol1},Y)\nonumber\\
+	\longrightarrow{}&\operatorname{tr}(p_2\bar p_4)\sq{\boldsymbol1}{\boldsymbol2}
+	+[\boldsymbol1|p_3\bar p_4|\boldsymbol2]\nonumber\\
+	&+m_2[\boldsymbol1|p_4|\boldsymbol2\rangle -m_1\pp{\boldsymbol1}{4}{\boldsymbol2}+m_4^2\sq{\boldsymbol1}{\boldsymbol2}=0.\label{eq:four-overlap-spoly-H1}
+\end{align}
+The first term on the right of Eq.~\eqref{eq:four-overlap-spoly-H0} explains the change of LM. Contracting leg 3 turns that term into $\sq{\boldsymbol1}{\boldsymbol2}\operatorname{tr}(p_2\bar p_3)$. The scalar rule from $(p_2+p_3+p_4)^2=m_1^2$ replaces this trace by $m_1^2-m_2^2-m_3^2-m_4^2-\operatorname{tr}(p_2\bar p_4)-\operatorname{tr}(p_3\bar p_4)$. Collecting terms leaves $\sq{\boldsymbol1}{\boldsymbol2}\operatorname{tr}(p_2\bar p_4)$ as the leading term in Eq.~\eqref{eq:four-overlap-spoly-H1}. Comparing the contracted $S_{H_0}$ with the scalar rule at the first trace gives the same consequence.
+
+\emph{A surviving term in the leading layer.} Consider two prepared replacements $H\to A$ and $H\to B$. If $A-B$ still has a term in the layer of $H$, let $x$ be its LM. Suppose $x$ retrieves the first parent through a potential LM. Holding $x$ fixed, use the second replacement on $H$ in the first identity. This gives $B-A=0$, now led by $x\prec H$. The same comparison is therefore available as a contextual replacement whenever these indexed matches apply.
+
+\newpage
+\topic{Open indices}
+\pagetitle{An antisymmetric descendant of P55}
+Consider four-point parent \jump{n4P55}{P55}, the cubic identity $C_4^+$. Its parents are the angle Schouten identity $\mathsf S^{\rm a}_{1224}$ and the momentum identity $\mathsf M_{41}$. Keep separate the angle slot $I$ and the square slot $J$ on leg 1. Write $a^I=\langle1^I\,2\rangle$, $b^I=[1^I\,2]$, $u^I=\langle1^I\,4\rangle$, $v^I=[1^I\,4]$, and $G=\langle24\rangle$, suppressing the single external indices on legs 2 and 4. With $t_k^J=[1^J|p_k|4\rangle$ and $h_k^{JI}=[1^J|p_k|1^I\rangle$, the minimal common contraction is $H^{IJ}=a^I t_2^J$. The parents share the angle bracket $\langle24\rangle$ inside $t_2^J$. The contraction producing $p_2$ is inherited from $\mathsf M_{41}$, so no optional contraction is required. With the common term normalized to $+H^{IJ}$, the two identities read
+\begin{align}
+ F_{\rm S}^{IJ}&=H^{IJ}+G h_2^{JI}+m_2 u^I b^J=0,\nonumber\\
+ F_{\rm M}^{IJ}&=H^{IJ}+a^I(t_3^J-m_1u^J-m_4v^J)=0 .
+ \label{eq:open55-parents}
+\end{align}
+In $F_{\rm M}^{IJ}-F_{\rm S}^{IJ}$, the diagonal momentum identity $\mathsf M_{11}$ replaces $-h_2^{JI}$ by $h_1^{JI}+h_3^{JI}+h_4^{JI}$. In the basis $\epsilon^{12}=1$, the two mass determinants give $h_1^{JI}=m_1^2\epsilon^{IJ}$. The full generated identity is therefore
+\begin{align}
+ R^{IJ}={}& G(h_3^{JI}+h_4^{JI})+m_1^2 G\epsilon^{IJ}\nonumber\\
+ &+a^I(t_3^J-m_1u^J-m_4v^J)-m_2 u^I b^J=0 .
+ \label{eq:open55-full}
+\end{align}
+The explicit $\epsilon^{IJ}$ term vanishes in the symmetric projection stored for this generated parent. To obtain the antisymmetric descendant, take $R^{12}-R^{21}$ on the same union. Set $T_{ij}=\operatorname{tr}(p_i\bar p_j)$. Then $h_k^{21}-h_k^{12}=T_{1k}$, and Schouten gives $a^1u^2-a^2u^1=m_1G$. The explicit epsilon contributes $2m_1^2G$ and the $u^J$ term contributes $-m_1^2G$. Performing the other contractions gives
+\begin{align}
+ 0={}&G(T_{13}+T_{14}+m_1^2)
+       -\langle2|p_1\bar p_3|4\rangle\nonumber\\
+    &+m_4\langle2|p_1|4]+m_2\langle4|p_1|2].
+ \label{eq:open55-antisymmetric}
+\end{align}
+Reducing this expression with the original rules in the order $\mathsf M_{33},\mathsf M_{23},\mathsf M_{44},\mathsf S^{\rm a}_{2344},\mathsf M_{42},\mathsf M_{24}$ gives $G(\Delta-T_{23}-T_{24}-T_{34})$, where $\Delta=m_1^2-m_2^2-m_3^2-m_4^2$. This vanishes by the scalar rule already generated from momentum conservation, $(p_2+p_3+p_4)^2=m_1^2$. Thus the minimal pair supplies the indexed identity and its antisymmetric descendant has a decreasing reduction using only earlier rules.
+
+The same index convention applies to every generated identity. Carry the free slots of both parents through subtraction and through each subsequent replacement. A contraction with $\epsilon_{IJ}$ then selects the antisymmetric component in slots $I,J$, even when that component has lower bracket degree. For several contracted pairs the exchanges act on disjoint slots and may be taken in any order.
+
+\newpage\topic{Expanded identities}
+\hypertarget{expanded}{}\pdfbookmark[0]{Expanded identities}{entries}
+\pdfbookmark[1]{Three and four points}{section3}
+\pagetitle{Three and four points\hfill{\small P21, P22 and P54--P60}}
+P21 and P22 are three-point identities. The remaining entries on this page are four-point identities. Each polynomial is the symmetric projection stored in the catalog. The degree $d$ counts brackets only.
+
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n3P21}{}\textcolor{ink}{\textsf{\bfseries P21}\qquad $\mathrm{T}$}\hfill{\footnotesize\color{ink}$d=2$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&-\TT{2}{3}-m_2^2+m_1^2-m_3^2.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n3P22}{}\textcolor{ink}{\textsf{\bfseries P22}\qquad $F_{33}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3}+m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3}+m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3} \\[1pt]
+&{}+m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}+m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}+m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P54}{}\textcolor{ink}{\textsf{\bfseries P54}\qquad $\mathrm{T}$}\hfill{\footnotesize\color{ink}$d=2$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&-\TT{2}{3}-\TT{2}{4}-\TT{3}{4}-m_2^2+m_1^2-m_3^2-m_4^2.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P55}{}\textcolor{ink}{\textsf{\bfseries P55}\qquad $C_{4}^{+}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{2}{4}\sa{1}{p_3}{1}+\ab{1}{2}\sa{1}{p_3}{4}+\ab{2}{4}\sa{1}{p_4}{1}-m_1\ab{1}{2}\ab{1}{4}-m_2\sbk{1}{2}\ab{1}{4}-m_4\ab{1}{2}\sbk{1}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P56}{}\textcolor{ink}{\textsf{\bfseries P56}\qquad $C_{4}^{-}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\sbk{2}{4}\sa{1}{p_3}{1}-\sbk{1}{4}\asq{1}{p_4}{2}-\sbk{1}{2}\asq{1}{p_3}{4}+m_2\ab{1}{2}\sbk{1}{4}+m_1\sbk{1}{2}\sbk{1}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P57}{}\textcolor{ink}{\textsf{\bfseries P57}\qquad $F_{33}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_4}{3}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_4}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P58}{}\textcolor{ink}{\textsf{\bfseries P58}\qquad $F_{34}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_3}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_4}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{4}+m_3\sbk{1}{2}\ab{1}{2}\ab{3}{4}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{4} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{3}-m_4\ab{1}{2}\sbk{1}{3}\sbk{2}{4}+m_4\sbk{1}{2}\ab{1}{2}\sbk{3}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P59}{}\textcolor{ink}{\textsf{\bfseries P59}\qquad $F_{43}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\sa{2}{p_4}{3}+\sbk{1}{2}\ab{2}{3}\asq{1}{p_3}{4}-m_4\sbk{1}{2}\ab{1}{3}\ab{2}{4}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{3} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{4}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{13pt}{\color{linegray}\hrule height 0.35pt}\vspace{13pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n4P60}{}\textcolor{ink}{\textsf{\bfseries P60}\qquad $F_{44}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{4}\sa{1}{p_3}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_3}{4}-m_4\sbk{1}{2}\ab{1}{4}\ab{2}{4}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{4} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{4}-m_4\ab{1}{2}\sbk{1}{4}\sbk{2}{4}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pdfbookmark[1]{Five points}{section5}
+\pagetitle{Five points\hfill{\small P115--P122}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P115}{}\textcolor{ink}{\textsf{\bfseries P115}\qquad $\mathrm{T}$}\hfill{\footnotesize\color{ink}$d=2$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&-\TT{2}{3}-\TT{2}{4}-\TT{2}{5}-\TT{3}{4}-\TT{3}{5}-\TT{4}{5}-m_2^2+m_1^2-m_3^2-m_4^2-m_5^2.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P116}{}\textcolor{ink}{\textsf{\bfseries P116}\qquad $C_{4}^{+}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{2}{4}\sa{1}{p_3}{1}+\ab{1}{2}\sa{1}{p_3}{4}+\ab{2}{4}\sa{1}{p_4}{1} \\[1pt]
+&{}+\ab{1}{4}\sa{1}{p_5}{2}-m_1\ab{1}{2}\ab{1}{4}-m_2\sbk{1}{2}\ab{1}{4}-m_4\ab{1}{2}\sbk{1}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P117}{}\textcolor{ink}{\textsf{\bfseries P117}\qquad $C_{5}^{+}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{2}{5}\sa{1}{p_3}{1}+\ab{1}{2}\sa{1}{p_3}{5}+\ab{2}{5}\sa{1}{p_4}{1}+\ab{1}{2}\sa{1}{p_4}{5} \\[1pt]
+&{}+\ab{2}{5}\sa{1}{p_5}{1}-m_1\ab{1}{2}\ab{1}{5}-m_2\sbk{1}{2}\ab{1}{5}-m_5\ab{1}{2}\sbk{1}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P118}{}\textcolor{ink}{\textsf{\bfseries P118}\qquad $C_{4}^{-}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\sbk{2}{4}\sa{1}{p_3}{1}-\sbk{1}{4}\asq{1}{p_4}{2}-\sbk{1}{4}\asq{1}{p_5}{2}-\sbk{1}{2}\asq{1}{p_3}{4}+m_2\ab{1}{2}\sbk{1}{4}+m_1\sbk{1}{2}\sbk{1}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P119}{}\textcolor{ink}{\textsf{\bfseries P119}\qquad $C_{5}^{-}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\sbk{2}{5}\sa{1}{p_3}{1}+\sbk{2}{5}\sa{1}{p_4}{1}-\sbk{1}{5}\asq{1}{p_5}{2}-\sbk{1}{2}\asq{1}{p_3}{5}-\sbk{1}{2}\asq{1}{p_4}{5}+m_2\ab{1}{2}\sbk{1}{5}+m_1\sbk{1}{2}\sbk{1}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P120}{}\textcolor{ink}{\textsf{\bfseries P120}\qquad $F_{33}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_4}{3}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_5}{3}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_4}{3}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_5}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P121}{}\textcolor{ink}{\textsf{\bfseries P121}\qquad $F_{34}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_3}{4}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_5}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_4}{3}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_5}{3} \\[1pt]
+&{}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{4}+m_3\sbk{1}{2}\ab{1}{2}\ab{3}{4}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{4}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{4} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{3}-m_4\ab{1}{2}\sbk{1}{3}\sbk{2}{4}+m_4\sbk{1}{2}\ab{1}{2}\sbk{3}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P122}{}\textcolor{ink}{\textsf{\bfseries P122}\qquad $F_{35}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_3}{5}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_4}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_4}{3}-\sbk{1}{2}\ab{1}{2}\sa{3}{p_4}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_5}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{5}+m_3\sbk{1}{2}\ab{1}{2}\ab{3}{5}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{3}-m_5\ab{1}{2}\sbk{1}{3}\sbk{2}{5}+m_5\sbk{1}{2}\ab{1}{2}\sbk{3}{5}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Five points\hfill{\small P123--P128, P130}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P123}{}\textcolor{ink}{\textsf{\bfseries P123}\qquad $F_{43}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\sa{2}{p_4}{3}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_5}{3}+\sbk{1}{2}\ab{2}{3}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_5}{4}-m_4\sbk{1}{2}\ab{1}{3}\ab{2}{4} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{3}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{4}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P124}{}\textcolor{ink}{\textsf{\bfseries P124}\qquad $F_{44}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{4}\sa{1}{p_3}{4}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_5}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_5}{4}-m_4\sbk{1}{2}\ab{1}{4}\ab{2}{4} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{4}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{4}-m_4\ab{1}{2}\sbk{1}{4}\sbk{2}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P125}{}\textcolor{ink}{\textsf{\bfseries P125}\qquad $F_{45}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{4}\sa{1}{p_3}{5}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_4}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_5}{4} \\[1pt]
+&{}-m_4\sbk{1}{2}\ab{1}{4}\ab{2}{5}+m_4\sbk{1}{2}\ab{1}{2}\ab{4}{5}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{4}-m_5\ab{1}{2}\sbk{1}{4}\sbk{2}{5}+m_5\sbk{1}{2}\ab{1}{2}\sbk{4}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P126}{}\textcolor{ink}{\textsf{\bfseries P126}\qquad $F_{53}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_4}{3}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_5}{3}+\sbk{1}{2}\ab{2}{3}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\asq{3}{p_4}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{3} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P127}{}\textcolor{ink}{\textsf{\bfseries P127}\qquad $F_{54}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_3}{4}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_5}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_3}{5}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_4}{5}-m_5\sbk{1}{2}\ab{1}{4}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{4}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{5}-m_4\ab{1}{2}\sbk{1}{4}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P128}{}\textcolor{ink}{\textsf{\bfseries P128}\qquad $F_{55}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_3}{5}+\ab{1}{2}\sbk{2}{5}\sa{1}{p_4}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_3}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_4}{5}-m_5\sbk{1}{2}\ab{1}{5}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{5}-m_5\ab{1}{2}\sbk{1}{5}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P130}{}\textcolor{ink}{\textsf{\bfseries P130}\qquad $D_{33;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\ab{3}{5}\asq{1}{p_4}{2}-\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{3}\ab{3}{5}\asq{1}{p_5}{2} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_4}{3}+\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sa{3}{p_4}{5}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_5}{3} \\[1pt]
+&{}+m_3\sbk{1}{2}\ab{1}{3}\ab{1}{3}\ab{2}{5}-m_3\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{3}{5}+m_2\ab{1}{2}\sbk{1}{3}\ab{1}{3}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{2}\sbk{1}{3}\ab{3}{5}+m_1\sbk{1}{2}\sbk{1}{3}\ab{1}{3}\ab{2}{5}-m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{3}\ab{3}{5}+m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{3} \\[1pt]
+&{}+m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{3}+m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{3}+m_5\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sbk{2}{5}-m_5\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{3}{5}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Five points\hfill{\small P131, P133--P136}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P131}{}\textcolor{ink}{\textsf{\bfseries P131}\qquad $D_{33;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\ab{3}{5}\sa{2}{p_4}{2}+\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{3}\ab{3}{5}\sa{2}{p_5}{2}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_4}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_5}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}\ab{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}\ab{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}\ab{2}{5}-m_5\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P133}{}\textcolor{ink}{\textsf{\bfseries P133}\qquad $D_{43;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\ab{3}{5}\asq{1}{p_4}{2}-\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{4}\ab{3}{5}\asq{1}{p_5}{2} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_3}{4}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_5}{4} \\[1pt]
+&{}+m_4\sbk{1}{2}\ab{1}{3}\ab{1}{4}\ab{2}{5}-m_4\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{4}{5}+m_2\ab{1}{2}\ab{1}{3}\sbk{1}{4}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{2}\sbk{1}{4}\ab{3}{5}+m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{4}\ab{2}{5}-m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{4}\ab{3}{5}+m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{4} \\[1pt]
+&{}+m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{4}+m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{4}+m_5\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sbk{2}{5}-m_5\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{4}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P134}{}\textcolor{ink}{\textsf{\bfseries P134}\qquad $D_{43;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\ab{3}{5}\sa{2}{p_4}{2}+\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{4}\ab{3}{5}\sa{2}{p_5}{2}+\sbk{1}{2}\ab{2}{3}\ab{2}{5}\asq{1}{p_3}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_5}{4}-m_4\sbk{1}{2}\ab{1}{3}\ab{2}{4}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{4}\ab{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{4}\ab{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{4}\ab{2}{5}-m_5\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P135}{}\textcolor{ink}{\textsf{\bfseries P135}\qquad $D_{53;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\ab{3}{5}\sa{1}{p_4}{1}+\ab{1}{2}\ab{1}{3}\sbk{2}{5}\sa{1}{p_4}{5}-\ab{1}{2}\sbk{1}{5}\ab{3}{5}\asq{1}{p_5}{2}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_3}{5} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_3}{5}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_4}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{1}{5}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{3}\sbk{1}{5}\ab{2}{5}+m_2\ab{1}{2}\ab{1}{2}\sbk{1}{5}\ab{3}{5}-m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{5}\ab{2}{5}+m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{5}\ab{3}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{5}-m_5\ab{1}{2}\ab{1}{3}\sbk{1}{5}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n5P136}{}\textcolor{ink}{\textsf{\bfseries P136}\qquad $D_{53;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\ab{3}{5}\sa{1}{p_4}{2}+\ab{1}{2}\ab{2}{3}\sbk{2}{5}\sa{1}{p_4}{5}+\ab{1}{2}\sbk{1}{5}\ab{3}{5}\sa{2}{p_5}{2} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{3}\ab{2}{5}\asq{1}{p_3}{5}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{2}{p_4}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{2}\ab{2}{3}\sa{5}{p_4}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{2}{5}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{5}\ab{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{5}\ab{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{5}\ab{2}{5}-m_5\ab{1}{2}\sbk{1}{5}\ab{2}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pdfbookmark[1]{Six points}{section6}
+\pagetitle{Six points\hfill{\small P216--P224}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P216}{}\textcolor{ink}{\textsf{\bfseries P216}\qquad $\mathrm{T}$}\hfill{\footnotesize\color{ink}$d=2$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&-\TT{2}{3}-\TT{2}{4}-\TT{2}{5}-\TT{2}{6}-\TT{3}{4}-\TT{3}{5}-\TT{3}{6} \\[1pt]
+&{}-\TT{4}{5}-\TT{4}{6}-\TT{5}{6}-m_2^2+m_1^2-m_3^2-m_4^2-m_5^2-m_6^2.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P217}{}\textcolor{ink}{\textsf{\bfseries P217}\qquad $C_{4}^{+}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{2}{4}\sa{1}{p_3}{1}+\ab{1}{2}\sa{1}{p_3}{4}+\ab{2}{4}\sa{1}{p_4}{1}+\ab{1}{4}\sa{1}{p_5}{2} \\[1pt]
+&{}+\ab{1}{4}\sa{1}{p_6}{2}-m_1\ab{1}{2}\ab{1}{4}-m_2\sbk{1}{2}\ab{1}{4}-m_4\ab{1}{2}\sbk{1}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P218}{}\textcolor{ink}{\textsf{\bfseries P218}\qquad $C_{5}^{+}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{2}{5}\sa{1}{p_3}{1}+\ab{1}{2}\sa{1}{p_3}{5}+\ab{2}{5}\sa{1}{p_4}{1}+\ab{1}{2}\sa{1}{p_4}{5} \\[1pt]
+&{}+\ab{2}{5}\sa{1}{p_5}{1}+\ab{1}{5}\sa{1}{p_6}{2}-m_1\ab{1}{2}\ab{1}{5}-m_2\sbk{1}{2}\ab{1}{5}-m_5\ab{1}{2}\sbk{1}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P219}{}\textcolor{ink}{\textsf{\bfseries P219}\qquad $C_{6}^{+}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{2}{6}\sa{1}{p_3}{1}+\ab{1}{2}\sa{1}{p_3}{6}+\ab{2}{6}\sa{1}{p_4}{1}+\ab{1}{2}\sa{1}{p_4}{6}+\ab{2}{6}\sa{1}{p_5}{1} \\[1pt]
+&{}+\ab{1}{2}\sa{1}{p_5}{6}+\ab{2}{6}\sa{1}{p_6}{1}-m_1\ab{1}{2}\ab{1}{6}-m_2\sbk{1}{2}\ab{1}{6}-m_6\ab{1}{2}\sbk{1}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P220}{}\textcolor{ink}{\textsf{\bfseries P220}\qquad $C_{4}^{-}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\sbk{2}{4}\sa{1}{p_3}{1}-\sbk{1}{4}\asq{1}{p_4}{2}-\sbk{1}{4}\asq{1}{p_5}{2}-\sbk{1}{4}\asq{1}{p_6}{2}-\sbk{1}{2}\asq{1}{p_3}{4}+m_2\ab{1}{2}\sbk{1}{4}+m_1\sbk{1}{2}\sbk{1}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P221}{}\textcolor{ink}{\textsf{\bfseries P221}\qquad $C_{5}^{-}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\sbk{2}{5}\sa{1}{p_3}{1}+\sbk{2}{5}\sa{1}{p_4}{1}-\sbk{1}{5}\asq{1}{p_5}{2}-\sbk{1}{5}\asq{1}{p_6}{2} \\[1pt]
+&{}-\sbk{1}{2}\asq{1}{p_3}{5}-\sbk{1}{2}\asq{1}{p_4}{5}+m_2\ab{1}{2}\sbk{1}{5}+m_1\sbk{1}{2}\sbk{1}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P222}{}\textcolor{ink}{\textsf{\bfseries P222}\qquad $C_{6}^{-}$}\hfill{\footnotesize\color{ink}$d=3$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\sbk{2}{6}\sa{1}{p_3}{1}+\sbk{2}{6}\sa{1}{p_4}{1}+\sbk{2}{6}\sa{1}{p_5}{1}-\sbk{1}{6}\asq{1}{p_6}{2} \\[1pt]
+&{}-\sbk{1}{2}\asq{1}{p_3}{6}-\sbk{1}{2}\asq{1}{p_4}{6}-\sbk{1}{2}\asq{1}{p_5}{6}+m_2\ab{1}{2}\sbk{1}{6}+m_1\sbk{1}{2}\sbk{1}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P223}{}\textcolor{ink}{\textsf{\bfseries P223}\qquad $F_{33}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_4}{3}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_5}{3}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_4}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_5}{3}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_6}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}.
+\end{aligned}$\end{minipage}
+\par\vspace{10pt}{\color{linegray}\hrule height 0.35pt}\vspace{10pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P224}{}\textcolor{ink}{\textsf{\bfseries P224}\qquad $F_{34}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_3}{4}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_5}{4}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_6}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_4}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_5}{3}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_6}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{4}+m_3\sbk{1}{2}\ab{1}{2}\ab{3}{4}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{4} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{3}-m_4\ab{1}{2}\sbk{1}{3}\sbk{2}{4}+m_4\sbk{1}{2}\ab{1}{2}\sbk{3}{4}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Six points\hfill{\small P225--P232}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P225}{}\textcolor{ink}{\textsf{\bfseries P225}\qquad $F_{35}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_3}{5}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_6}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_4}{3}-\sbk{1}{2}\ab{1}{2}\sa{3}{p_4}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_5}{3}+\sbk{1}{2}\ab{1}{5}\asq{2}{p_6}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{5}+m_3\sbk{1}{2}\ab{1}{2}\ab{3}{5}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{3}-m_5\ab{1}{2}\sbk{1}{3}\sbk{2}{5}+m_5\sbk{1}{2}\ab{1}{2}\sbk{3}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P226}{}\textcolor{ink}{\textsf{\bfseries P226}\qquad $F_{36}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\sa{2}{p_3}{6}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_4}{6}+\ab{1}{2}\sbk{1}{3}\sa{2}{p_5}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_4}{3} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\sa{3}{p_4}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_5}{3}-\sbk{1}{2}\ab{1}{2}\sa{3}{p_5}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_6}{3} \\[1pt]
+&{}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{6}+m_3\sbk{1}{2}\ab{1}{2}\ab{3}{6}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{6}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{6} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{6}\sbk{2}{3}-m_2\sbk{1}{2}\ab{1}{6}\sbk{2}{3}-m_6\ab{1}{2}\sbk{1}{3}\sbk{2}{6}+m_6\sbk{1}{2}\ab{1}{2}\sbk{3}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P227}{}\textcolor{ink}{\textsf{\bfseries P227}\qquad $F_{43}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\sa{2}{p_4}{3}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_5}{3}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{2}{3}\asq{1}{p_3}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_5}{4}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_6}{4}-m_4\sbk{1}{2}\ab{1}{3}\ab{2}{4}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{3} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{4}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P228}{}\textcolor{ink}{\textsf{\bfseries P228}\qquad $F_{44}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{4}\sa{1}{p_3}{4}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_5}{4}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_6}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_3}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_5}{4}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_6}{4}-m_4\sbk{1}{2}\ab{1}{4}\ab{2}{4}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{4} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{4}-m_4\ab{1}{2}\sbk{1}{4}\sbk{2}{4}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P229}{}\textcolor{ink}{\textsf{\bfseries P229}\qquad $F_{45}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{4}\sa{1}{p_3}{5}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_6}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_3}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_5}{4}+\sbk{1}{2}\ab{1}{5}\asq{2}{p_6}{4}-m_4\sbk{1}{2}\ab{1}{4}\ab{2}{5}+m_4\sbk{1}{2}\ab{1}{2}\ab{4}{5}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{5} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{4}-m_5\ab{1}{2}\sbk{1}{4}\sbk{2}{5}+m_5\sbk{1}{2}\ab{1}{2}\sbk{4}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P230}{}\textcolor{ink}{\textsf{\bfseries P230}\qquad $F_{46}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{4}\sa{1}{p_3}{6}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_4}{6}+\ab{1}{2}\sbk{1}{4}\sa{2}{p_5}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_5}{4} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\sa{4}{p_5}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_6}{4}-m_4\sbk{1}{2}\ab{1}{4}\ab{2}{6}+m_4\sbk{1}{2}\ab{1}{2}\ab{4}{6}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{6} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{6}-m_1\ab{1}{2}\ab{1}{6}\sbk{2}{4}-m_2\sbk{1}{2}\ab{1}{6}\sbk{2}{4}-m_6\ab{1}{2}\sbk{1}{4}\sbk{2}{6}+m_6\sbk{1}{2}\ab{1}{2}\sbk{4}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P231}{}\textcolor{ink}{\textsf{\bfseries P231}\qquad $F_{53}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_4}{3}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_5}{3}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{2}{3}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\asq{3}{p_4}{5}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{3}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{6pt}{\color{linegray}\hrule height 0.35pt}\vspace{6pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P232}{}\textcolor{ink}{\textsf{\bfseries P232}\qquad $F_{54}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_3}{4}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_5}{4}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_6}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_4}{5}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{4}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{4} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{5}-m_4\ab{1}{2}\sbk{1}{4}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Six points\hfill{\small P233--P238, P240}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P233}{}\textcolor{ink}{\textsf{\bfseries P233}\qquad $F_{55}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_3}{5}+\ab{1}{2}\sbk{2}{5}\sa{1}{p_4}{5}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_6}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_4}{5}+\sbk{1}{2}\ab{1}{5}\asq{2}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{5}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{5} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{5}-m_5\ab{1}{2}\sbk{1}{5}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{11pt}{\color{linegray}\hrule height 0.35pt}\vspace{11pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P234}{}\textcolor{ink}{\textsf{\bfseries P234}\qquad $F_{56}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\sa{1}{p_3}{6}+\ab{1}{2}\sbk{2}{5}\sa{1}{p_4}{6}+\ab{1}{2}\sbk{1}{5}\sa{2}{p_5}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_4}{5}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{5}\ab{2}{6}+m_5\sbk{1}{2}\ab{1}{2}\ab{5}{6}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{6} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{6}-m_1\ab{1}{2}\ab{1}{6}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{6}\sbk{2}{5}-m_6\ab{1}{2}\sbk{1}{5}\sbk{2}{6}+m_6\sbk{1}{2}\ab{1}{2}\sbk{5}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{11pt}{\color{linegray}\hrule height 0.35pt}\vspace{11pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P235}{}\textcolor{ink}{\textsf{\bfseries P235}\qquad $F_{63}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\sa{1}{p_4}{3}+\ab{1}{2}\sbk{2}{6}\sa{1}{p_5}{3}+\ab{1}{2}\sbk{1}{6}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{2}{3}\asq{1}{p_3}{6} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_4}{6}-\sbk{1}{2}\ab{1}{2}\asq{3}{p_4}{6}+\sbk{1}{2}\ab{1}{3}\asq{2}{p_5}{6}-\sbk{1}{2}\ab{1}{2}\asq{3}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{3}\ab{2}{6} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{6}\ab{2}{3}-m_1\sbk{1}{2}\sbk{1}{6}\ab{2}{3}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{11pt}{\color{linegray}\hrule height 0.35pt}\vspace{11pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P236}{}\textcolor{ink}{\textsf{\bfseries P236}\qquad $F_{64}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\sa{1}{p_3}{4}+\ab{1}{2}\sbk{2}{6}\sa{1}{p_5}{4}+\ab{1}{2}\sbk{1}{6}\sa{2}{p_6}{4}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_3}{6} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{4}\asq{1}{p_4}{6}+\sbk{1}{2}\ab{1}{4}\asq{2}{p_5}{6}-\sbk{1}{2}\ab{1}{2}\asq{4}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{4}\ab{2}{6} \\[1pt]
+&{}-m_2\ab{1}{2}\sbk{1}{6}\ab{2}{4}-m_1\sbk{1}{2}\sbk{1}{6}\ab{2}{4}-m_1\ab{1}{2}\ab{1}{4}\sbk{2}{6}-m_2\sbk{1}{2}\ab{1}{4}\sbk{2}{6}-m_4\ab{1}{2}\sbk{1}{4}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{11pt}{\color{linegray}\hrule height 0.35pt}\vspace{11pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P237}{}\textcolor{ink}{\textsf{\bfseries P237}\qquad $F_{65}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\sa{1}{p_3}{5}+\ab{1}{2}\sbk{2}{6}\sa{1}{p_4}{5}+\ab{1}{2}\sbk{1}{6}\sa{2}{p_6}{5}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_3}{6} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_4}{6}+\sbk{1}{2}\ab{2}{5}\asq{1}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{5}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{6}\ab{2}{5} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{6}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{5}\sbk{2}{6}-m_2\sbk{1}{2}\ab{1}{5}\sbk{2}{6}-m_5\ab{1}{2}\sbk{1}{5}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{11pt}{\color{linegray}\hrule height 0.35pt}\vspace{11pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P238}{}\textcolor{ink}{\textsf{\bfseries P238}\qquad $F_{66}$}\hfill{\footnotesize\color{ink}$d=4$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\sa{1}{p_3}{6}+\ab{1}{2}\sbk{2}{6}\sa{1}{p_4}{6}+\ab{1}{2}\sbk{2}{6}\sa{1}{p_5}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_3}{6} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_4}{6}+\sbk{1}{2}\ab{2}{6}\asq{1}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{6}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{6}\ab{2}{6} \\[1pt]
+&{}-m_1\sbk{1}{2}\sbk{1}{6}\ab{2}{6}-m_1\ab{1}{2}\ab{1}{6}\sbk{2}{6}-m_2\sbk{1}{2}\ab{1}{6}\sbk{2}{6}-m_6\ab{1}{2}\sbk{1}{6}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{11pt}{\color{linegray}\hrule height 0.35pt}\vspace{11pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P240}{}\textcolor{ink}{\textsf{\bfseries P240}\qquad $D_{33;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\ab{3}{5}\asq{1}{p_4}{2}-\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{3}\ab{3}{5}\asq{1}{p_5}{2} \\[1pt]
+&{}-\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sa{2}{p_6}{3}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_4}{3}+\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sa{3}{p_4}{5}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_5}{3} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{3}\ab{1}{5}\asq{2}{p_6}{3}+m_3\sbk{1}{2}\ab{1}{3}\ab{1}{3}\ab{2}{5}-m_3\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{3}{5}+m_2\ab{1}{2}\sbk{1}{3}\ab{1}{3}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{2}\sbk{1}{3}\ab{3}{5}+m_1\sbk{1}{2}\sbk{1}{3}\ab{1}{3}\ab{2}{5}-m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{3}\ab{3}{5}+m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{3} \\[1pt]
+&{}+m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{3}+m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{3}+m_5\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sbk{2}{5}-m_5\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{3}{5}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Six points\hfill{\small P241--P243, P245--P246}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P241}{}\textcolor{ink}{\textsf{\bfseries P241}\qquad $D_{33;16}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\ab{3}{6}\asq{1}{p_4}{2}-\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sa{2}{p_4}{6}+\ab{1}{2}\sbk{1}{3}\ab{3}{6}\asq{1}{p_5}{2} \\[1pt]
+&{}-\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sa{2}{p_5}{6}+\ab{1}{2}\sbk{1}{3}\ab{3}{6}\asq{1}{p_6}{2}-\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_4}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sa{3}{p_4}{6}-\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_5}{3}+\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sa{3}{p_5}{6} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_6}{3}+m_3\sbk{1}{2}\ab{1}{3}\ab{1}{3}\ab{2}{6}-m_3\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{3}{6}+m_2\ab{1}{2}\sbk{1}{3}\ab{1}{3}\ab{2}{6} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{2}\sbk{1}{3}\ab{3}{6}+m_1\sbk{1}{2}\sbk{1}{3}\ab{1}{3}\ab{2}{6}-m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{3}\ab{3}{6}+m_1\ab{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{3} \\[1pt]
+&{}+m_2\sbk{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{3}+m_3\ab{1}{2}\sbk{1}{3}\ab{1}{6}\sbk{2}{3}+m_6\ab{1}{2}\sbk{1}{3}\ab{1}{3}\sbk{2}{6}-m_6\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{3}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P242}{}\textcolor{ink}{\textsf{\bfseries P242}\qquad $D_{33;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\ab{3}{5}\sa{2}{p_4}{2}+\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{3}\ab{3}{5}\sa{2}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{3}\ab{2}{5}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_4}{3}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_5}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_6}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}\ab{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}\ab{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}\ab{2}{5}-m_5\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P243}{}\textcolor{ink}{\textsf{\bfseries P243}\qquad $D_{33;26}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{3}\ab{3}{6}\sa{2}{p_4}{2}+\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sa{2}{p_4}{6}+\ab{1}{2}\sbk{1}{3}\ab{3}{6}\sa{2}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sa{2}{p_5}{6}+\ab{1}{2}\sbk{1}{3}\ab{3}{6}\sa{2}{p_6}{2}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_4}{3}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_5}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_6}{3}-m_3\sbk{1}{2}\ab{1}{3}\ab{2}{3}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{3}\ab{2}{3}\ab{2}{6}-m_1\sbk{1}{2}\sbk{1}{3}\ab{2}{3}\ab{2}{6} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{3}\ab{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{3}\ab{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{3}\ab{2}{6}-m_6\ab{1}{2}\sbk{1}{3}\ab{2}{3}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P245}{}\textcolor{ink}{\textsf{\bfseries P245}\qquad $D_{43;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\ab{3}{5}\asq{1}{p_4}{2}-\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{4}\ab{3}{5}\asq{1}{p_5}{2} \\[1pt]
+&{}-\ab{1}{2}\sbk{1}{4}\ab{1}{5}\sa{2}{p_6}{3}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_3}{4}-\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_5}{4} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{3}\ab{1}{5}\asq{2}{p_6}{4}+m_4\sbk{1}{2}\ab{1}{3}\ab{1}{4}\ab{2}{5}-m_4\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{4}{5}+m_2\ab{1}{2}\ab{1}{3}\sbk{1}{4}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{2}\sbk{1}{4}\ab{3}{5}+m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{4}\ab{2}{5}-m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{4}\ab{3}{5}+m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{4} \\[1pt]
+&{}+m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{4}+m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{4}+m_5\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sbk{2}{5}-m_5\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{4}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P246}{}\textcolor{ink}{\textsf{\bfseries P246}\qquad $D_{43;16}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\ab{3}{6}\asq{1}{p_4}{2}-\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sa{2}{p_4}{6}+\ab{1}{2}\sbk{1}{4}\ab{3}{6}\asq{1}{p_5}{2} \\[1pt]
+&{}-\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sa{2}{p_5}{6}+\ab{1}{2}\sbk{1}{4}\ab{3}{6}\asq{1}{p_6}{2}-\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_3}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{1}{p_3}{4}-\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_5}{4}+\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sa{4}{p_5}{6} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_6}{4}+m_4\sbk{1}{2}\ab{1}{3}\ab{1}{4}\ab{2}{6}-m_4\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{4}{6}+m_2\ab{1}{2}\ab{1}{3}\sbk{1}{4}\ab{2}{6} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{2}\sbk{1}{4}\ab{3}{6}+m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{4}\ab{2}{6}-m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{4}\ab{3}{6}+m_1\ab{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{4} \\[1pt]
+&{}+m_2\sbk{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{4}+m_3\ab{1}{2}\sbk{1}{3}\ab{1}{6}\sbk{2}{4}+m_6\ab{1}{2}\ab{1}{3}\sbk{1}{4}\sbk{2}{6}-m_6\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{4}{6}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Six points\hfill{\small P247--P251}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P247}{}\textcolor{ink}{\textsf{\bfseries P247}\qquad $D_{43;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\ab{3}{5}\sa{2}{p_4}{2}+\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sa{2}{p_4}{5}+\ab{1}{2}\sbk{1}{4}\ab{3}{5}\sa{2}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{4}\ab{2}{5}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{2}{3}\ab{2}{5}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_5}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_6}{4}-m_4\sbk{1}{2}\ab{1}{3}\ab{2}{4}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{4}\ab{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{4}\ab{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{4}\ab{2}{5}-m_5\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P248}{}\textcolor{ink}{\textsf{\bfseries P248}\qquad $D_{43;26}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{1}{4}\ab{3}{6}\sa{2}{p_4}{2}+\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sa{2}{p_4}{6}+\ab{1}{2}\sbk{1}{4}\ab{3}{6}\sa{2}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sa{2}{p_5}{6}+\ab{1}{2}\sbk{1}{4}\ab{3}{6}\sa{2}{p_6}{2}+\sbk{1}{2}\ab{2}{3}\ab{2}{6}\asq{1}{p_3}{4}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_5}{4} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_6}{4}-m_4\sbk{1}{2}\ab{1}{3}\ab{2}{4}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{4}\ab{2}{3}\ab{2}{6}-m_1\sbk{1}{2}\sbk{1}{4}\ab{2}{3}\ab{2}{6} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{4}\ab{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{4}\ab{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{4}\ab{2}{6}-m_6\ab{1}{2}\sbk{1}{4}\ab{2}{3}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P249}{}\textcolor{ink}{\textsf{\bfseries P249}\qquad $D_{53;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\ab{3}{5}\sa{1}{p_4}{1}+\ab{1}{2}\ab{1}{3}\sbk{2}{5}\sa{1}{p_4}{5}-\ab{1}{2}\sbk{1}{5}\ab{3}{5}\asq{1}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{5}\ab{1}{5}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_3}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_4}{5}+\sbk{1}{2}\ab{1}{3}\ab{1}{5}\asq{2}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{1}{5}\ab{2}{5} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{3}\sbk{1}{5}\ab{2}{5}+m_2\ab{1}{2}\ab{1}{2}\sbk{1}{5}\ab{3}{5}-m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{5}\ab{2}{5}+m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{5}\ab{3}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{5}-m_5\ab{1}{2}\ab{1}{3}\sbk{1}{5}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P250}{}\textcolor{ink}{\textsf{\bfseries P250}\qquad $D_{53;16}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\ab{3}{6}\sa{1}{p_4}{1}+\ab{1}{2}\ab{1}{3}\sbk{2}{5}\sa{1}{p_4}{6}-\ab{1}{2}\sbk{1}{5}\ab{3}{6}\asq{1}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\ab{1}{3}\sbk{1}{5}\sa{2}{p_5}{6}-\ab{1}{2}\sbk{1}{5}\ab{3}{6}\asq{1}{p_6}{2}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_3}{5} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{1}{p_3}{5}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{1}{p_4}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{1}{5}\ab{2}{6}+m_5\sbk{1}{2}\ab{1}{2}\ab{1}{3}\ab{5}{6}-m_2\ab{1}{2}\ab{1}{3}\sbk{1}{5}\ab{2}{6} \\[1pt]
+&{}+m_2\ab{1}{2}\ab{1}{2}\sbk{1}{5}\ab{3}{6}-m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{5}\ab{2}{6}+m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{5}\ab{3}{6}-m_1\ab{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{5} \\[1pt]
+&{}-m_2\sbk{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\ab{1}{6}\sbk{2}{5}-m_6\ab{1}{2}\ab{1}{3}\sbk{1}{5}\sbk{2}{6}+m_6\sbk{1}{2}\ab{1}{2}\ab{1}{3}\sbk{5}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P251}{}\textcolor{ink}{\textsf{\bfseries P251}\qquad $D_{53;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\ab{3}{5}\sa{1}{p_4}{2}+\ab{1}{2}\ab{2}{3}\sbk{2}{5}\sa{1}{p_4}{5}+\ab{1}{2}\sbk{1}{5}\ab{3}{5}\sa{2}{p_5}{2}+\ab{1}{2}\sbk{1}{5}\ab{2}{5}\sa{2}{p_6}{3} \\[1pt]
+&{}+\sbk{1}{2}\ab{2}{3}\ab{2}{5}\asq{1}{p_3}{5}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{2}{p_4}{5}+\sbk{1}{2}\ab{1}{2}\ab{2}{3}\sa{5}{p_4}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{2}{5}\ab{2}{5}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{3}\ab{2}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{5}\ab{2}{5}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{5}\ab{2}{5}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{5}\ab{2}{5}-m_5\ab{1}{2}\sbk{1}{5}\ab{2}{3}\sbk{2}{5}.
+\end{aligned}$\end{minipage}
+
+\newpage\topic{Expanded identities}
+\pagetitle{Six points\hfill{\small P252--P256}}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P252}{}\textcolor{ink}{\textsf{\bfseries P252}\qquad $D_{53;26}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{5}\ab{3}{6}\sa{1}{p_4}{2}+\ab{1}{2}\ab{2}{3}\sbk{2}{5}\sa{1}{p_4}{6}+\ab{1}{2}\sbk{1}{5}\ab{3}{6}\sa{2}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{5}\ab{2}{3}\sa{2}{p_5}{6}+\ab{1}{2}\sbk{1}{5}\ab{3}{6}\sa{2}{p_6}{2}+\sbk{1}{2}\ab{2}{3}\ab{2}{6}\asq{1}{p_3}{5} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_4}{5}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{2}{p_4}{5}+\sbk{1}{2}\ab{1}{2}\ab{2}{3}\sa{5}{p_4}{6} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_6}{5}-m_5\sbk{1}{2}\ab{1}{3}\ab{2}{5}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{5}\ab{2}{3}\ab{2}{6}-m_1\sbk{1}{2}\sbk{1}{5}\ab{2}{3}\ab{2}{6} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{5}\ab{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{5}\ab{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{5}\ab{2}{6}-m_6\ab{1}{2}\sbk{1}{5}\ab{2}{3}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P253}{}\textcolor{ink}{\textsf{\bfseries P253}\qquad $D_{63;15}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\ab{3}{5}\sa{1}{p_4}{1}+\ab{1}{2}\ab{1}{3}\sbk{2}{6}\sa{1}{p_4}{5}+\ab{1}{2}\sbk{2}{6}\ab{3}{5}\sa{1}{p_5}{1} \\[1pt]
+&{}+\ab{1}{2}\ab{1}{5}\sbk{1}{6}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_3}{6}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_3}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_4}{6} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_4}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{1}{p_5}{6}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{1}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{3}\ab{1}{5}\ab{2}{6} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{3}\sbk{1}{6}\ab{2}{5}+m_2\ab{1}{2}\ab{1}{2}\sbk{1}{6}\ab{3}{5}-m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{6}\ab{2}{5}+m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{6}\ab{3}{5} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\ab{1}{5}\sbk{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\ab{1}{5}\sbk{2}{6}-m_5\ab{1}{2}\ab{1}{3}\sbk{1}{5}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P254}{}\textcolor{ink}{\textsf{\bfseries P254}\qquad $D_{63;16}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\ab{3}{6}\sa{1}{p_4}{1}+\ab{1}{2}\ab{1}{3}\sbk{2}{6}\sa{1}{p_4}{6}+\ab{1}{2}\sbk{2}{6}\ab{3}{6}\sa{1}{p_5}{1}+\ab{1}{2}\ab{1}{3}\sbk{2}{6}\sa{1}{p_5}{6} \\[1pt]
+&{}-\ab{1}{2}\sbk{1}{6}\ab{3}{6}\asq{1}{p_6}{2}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_3}{6}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{1}{p_3}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_4}{6} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{1}{p_4}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{1}{p_5}{6}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{1}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{3}\ab{1}{6}\ab{2}{6} \\[1pt]
+&{}-m_2\ab{1}{2}\ab{1}{3}\sbk{1}{6}\ab{2}{6}+m_2\ab{1}{2}\ab{1}{2}\sbk{1}{6}\ab{3}{6}-m_1\sbk{1}{2}\ab{1}{3}\sbk{1}{6}\ab{2}{6}+m_1\sbk{1}{2}\ab{1}{2}\sbk{1}{6}\ab{3}{6} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\ab{1}{6}\sbk{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\ab{1}{6}\sbk{2}{6}-m_6\ab{1}{2}\ab{1}{3}\sbk{1}{6}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P255}{}\textcolor{ink}{\textsf{\bfseries P255}\qquad $D_{63;25}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\ab{3}{5}\sa{1}{p_4}{2}+\ab{1}{2}\ab{2}{3}\sbk{2}{6}\sa{1}{p_4}{5}+\ab{1}{2}\sbk{2}{6}\ab{3}{5}\sa{1}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\sbk{1}{6}\ab{2}{5}\sa{2}{p_6}{3}+\sbk{1}{2}\ab{2}{3}\ab{2}{5}\asq{1}{p_3}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_4}{6} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{2}{p_4}{6}-\sbk{1}{2}\ab{1}{2}\ab{2}{3}\asq{5}{p_4}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{5}\asq{2}{p_5}{6}-\sbk{1}{2}\ab{1}{2}\ab{3}{5}\asq{2}{p_5}{6} \\[1pt]
+&{}-m_6\sbk{1}{2}\ab{1}{3}\ab{2}{5}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{6}\ab{2}{3}\ab{2}{5}-m_1\sbk{1}{2}\sbk{1}{6}\ab{2}{3}\ab{2}{5}-m_1\ab{1}{2}\ab{1}{3}\ab{2}{5}\sbk{2}{6} \\[1pt]
+&{}-m_2\sbk{1}{2}\ab{1}{3}\ab{2}{5}\sbk{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\ab{2}{5}\sbk{2}{6}-m_5\ab{1}{2}\sbk{1}{5}\ab{2}{3}\sbk{2}{6}+m_5\sbk{1}{2}\ab{1}{2}\ab{2}{3}\sbk{5}{6}.
+\end{aligned}$\end{minipage}
+\par\vspace{14pt}{\color{linegray}\hrule height 0.35pt}\vspace{14pt}
+\begin{minipage}{\linewidth}\small\setlength{\parskip}{0pt}
+\hypertarget{n6P256}{}\textcolor{ink}{\textsf{\bfseries P256}\qquad $D_{63;26}$}\hfill{\footnotesize\color{ink}$d=5$}\par
+\vspace{2pt}\noindent$\displaystyle\begin{aligned}[t]
+0={}&\ab{1}{2}\sbk{2}{6}\ab{3}{6}\sa{1}{p_4}{2}+\ab{1}{2}\ab{2}{3}\sbk{2}{6}\sa{1}{p_4}{6}+\ab{1}{2}\sbk{2}{6}\ab{3}{6}\sa{1}{p_5}{2} \\[1pt]
+&{}+\ab{1}{2}\ab{2}{3}\sbk{2}{6}\sa{1}{p_5}{6}+\ab{1}{2}\sbk{1}{6}\ab{3}{6}\sa{2}{p_6}{2}+\sbk{1}{2}\ab{2}{3}\ab{2}{6}\asq{1}{p_3}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_4}{6} \\[1pt]
+&{}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{2}{p_4}{6}+\sbk{1}{2}\ab{1}{2}\ab{2}{3}\sa{6}{p_4}{6}+\sbk{1}{2}\ab{1}{3}\ab{2}{6}\asq{2}{p_5}{6}-\sbk{1}{2}\ab{1}{2}\ab{3}{6}\asq{2}{p_5}{6} \\[1pt]
+&{}+\sbk{1}{2}\ab{1}{2}\ab{2}{3}\sa{6}{p_5}{6}-m_6\sbk{1}{2}\ab{1}{3}\ab{2}{6}\ab{2}{6}-m_2\ab{1}{2}\sbk{1}{6}\ab{2}{3}\ab{2}{6}-m_1\sbk{1}{2}\sbk{1}{6}\ab{2}{3}\ab{2}{6} \\[1pt]
+&{}-m_1\ab{1}{2}\ab{1}{3}\sbk{2}{6}\ab{2}{6}-m_2\sbk{1}{2}\ab{1}{3}\sbk{2}{6}\ab{2}{6}-m_3\ab{1}{2}\sbk{1}{3}\sbk{2}{6}\ab{2}{6}-m_6\ab{1}{2}\sbk{1}{6}\ab{2}{3}\sbk{2}{6}.
+\end{aligned}$\end{minipage}
+\end{document}

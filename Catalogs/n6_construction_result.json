@@ -1,0 +1,42 @@
+{
+  "status": "unbounded_selective_queue_drained",
+  "construction_seconds": 4464.007749200002,
+  "cumulative_construction_seconds": 4464.007749200002,
+  "execution_segment": 1,
+  "candidate_catalog": "checkpoint-000010/catalog.json",
+  "completed": true,
+  "unrestricted_completeness": false,
+  "originals": 216,
+  "generated": 39,
+  "generated_degrees": {
+    "2": 1,
+    "3": 6,
+    "4": 16,
+    "5": 16
+  },
+  "active_parents": 255,
+  "pending_pairs": 0,
+  "pending_remainders": 0,
+  "blocked": 0,
+  "peak_rss_bytes": 6120083456,
+  "stats": {
+    "parent_pairs": 33153,
+    "minimal_frames_examined": 44320,
+    "direct_identity_preparations": 81727,
+    "distinct_contextual_routes": 44934,
+    "distinct_S_polynomials_enqueued": 11787,
+    "reference_changes": 8652,
+    "S_polynomials": 11798,
+    "queued_parent_presentation_events": 43,
+    "additional_parents": 41,
+    "direct_embedding_cache_hits": 6913,
+    "duplicate_routes_reused": 3889,
+    "duplicate_S_polynomials_not_enqueued": 963,
+    "no_reference_with_proportional_leading_layer": 2205,
+    "known_cached_routes_propagated": 38253,
+    "zero_remainders": 11757,
+    "dependent_S_polynomials_reopened": 11,
+    "pools_rebuilt_after_parent_update": 508
+  },
+  "storage_bytes": 2440110573
+}

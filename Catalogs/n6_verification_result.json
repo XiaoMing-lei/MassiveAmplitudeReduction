@@ -1,0 +1,11 @@
+{
+  "verified_new_parent_derivations": 41,
+  "verified_contraction_derivations": 0,
+  "verified_open_component_derivations": 0,
+  "verified_prepared_rows": 78,
+  "verified_interreduced_parents": 39,
+  "verified_backward_updates": 2,
+  "legacy_verifier_header_adapter": true,
+  "unrestricted_completeness": false,
+  "validation_seconds": 46.27312729999903
+}

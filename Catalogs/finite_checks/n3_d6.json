@@ -1,0 +1,1365 @@
+{
+  "bracket_degree_bound": 6,
+  "monomials": 15878,
+  "symbolic_identities": 14780,
+  "terminal_monomials": 1098,
+  "masses_for_rank": [
+    2,
+    3,
+    4
+  ],
+  "prime": 1000003,
+  "ranks_by_tensor_type": [
+    {
+      "free_indices": [
+        0,
+        0,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        0,
+        2
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        0,
+        4
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        0,
+        6
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        1,
+        1
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        0,
+        1,
+        3
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        0,
+        1,
+        5
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        0,
+        2,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        2,
+        2
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        0,
+        2,
+        4
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        0,
+        2,
+        6
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        0,
+        3,
+        1
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        0,
+        3,
+        3
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        0,
+        3,
+        5
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        0,
+        4,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        4,
+        2
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        0,
+        4,
+        4
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        0,
+        4,
+        6
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        0,
+        5,
+        1
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        0,
+        5,
+        3
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        0,
+        5,
+        5
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        0,
+        6,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        0,
+        6,
+        2
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        0,
+        6,
+        4
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        0,
+        6,
+        6
+      ],
+      "columns": 7,
+      "rank": 7
+    },
+    {
+      "free_indices": [
+        1,
+        0,
+        1
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        1,
+        0,
+        3
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        1,
+        0,
+        5
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        1,
+        1,
+        0
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        1,
+        1,
+        2
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        1,
+        1,
+        4
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        1,
+        1,
+        6
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        1,
+        2,
+        1
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        1,
+        2,
+        3
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        1,
+        2,
+        5
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        1,
+        3,
+        0
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        1,
+        3,
+        2
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        1,
+        3,
+        4
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        1,
+        3,
+        6
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        1,
+        4,
+        1
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        1,
+        4,
+        3
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        1,
+        4,
+        5
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        1,
+        5,
+        0
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        1,
+        5,
+        2
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        1,
+        5,
+        4
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        1,
+        5,
+        6
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        1,
+        6,
+        1
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        1,
+        6,
+        3
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        1,
+        6,
+        5
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        2,
+        0,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        2,
+        0,
+        2
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        2,
+        0,
+        4
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        2,
+        0,
+        6
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        2,
+        1,
+        1
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        2,
+        1,
+        3
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        2,
+        1,
+        5
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        2,
+        2,
+        0
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        2,
+        2,
+        2
+      ],
+      "columns": 7,
+      "rank": 7
+    },
+    {
+      "free_indices": [
+        2,
+        2,
+        4
+      ],
+      "columns": 9,
+      "rank": 9
+    },
+    {
+      "free_indices": [
+        2,
+        2,
+        6
+      ],
+      "columns": 9,
+      "rank": 9
+    },
+    {
+      "free_indices": [
+        2,
+        3,
+        1
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        2,
+        3,
+        3
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        2,
+        3,
+        5
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        2,
+        4,
+        0
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        2,
+        4,
+        2
+      ],
+      "columns": 9,
+      "rank": 9
+    },
+    {
+      "free_indices": [
+        2,
+        4,
+        4
+      ],
+      "columns": 13,
+      "rank": 13
+    },
+    {
+      "free_indices": [
+        2,
+        4,
+        6
+      ],
+      "columns": 15,
+      "rank": 15
+    },
+    {
+      "free_indices": [
+        2,
+        5,
+        1
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        2,
+        5,
+        3
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        2,
+        5,
+        5
+      ],
+      "columns": 16,
+      "rank": 16
+    },
+    {
+      "free_indices": [
+        2,
+        6,
+        0
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        2,
+        6,
+        2
+      ],
+      "columns": 9,
+      "rank": 9
+    },
+    {
+      "free_indices": [
+        2,
+        6,
+        4
+      ],
+      "columns": 15,
+      "rank": 15
+    },
+    {
+      "free_indices": [
+        3,
+        0,
+        1
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        3,
+        0,
+        3
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        3,
+        0,
+        5
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        3,
+        1,
+        0
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        3,
+        1,
+        2
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        3,
+        1,
+        4
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        3,
+        1,
+        6
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        3,
+        2,
+        1
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        3,
+        2,
+        3
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        3,
+        2,
+        5
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        3,
+        3,
+        0
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        3,
+        3,
+        2
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        3,
+        3,
+        4
+      ],
+      "columns": 14,
+      "rank": 14
+    },
+    {
+      "free_indices": [
+        3,
+        3,
+        6
+      ],
+      "columns": 16,
+      "rank": 16
+    },
+    {
+      "free_indices": [
+        3,
+        4,
+        1
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        3,
+        4,
+        3
+      ],
+      "columns": 14,
+      "rank": 14
+    },
+    {
+      "free_indices": [
+        3,
+        4,
+        5
+      ],
+      "columns": 18,
+      "rank": 18
+    },
+    {
+      "free_indices": [
+        3,
+        5,
+        0
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        3,
+        5,
+        2
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        3,
+        5,
+        4
+      ],
+      "columns": 18,
+      "rank": 18
+    },
+    {
+      "free_indices": [
+        3,
+        6,
+        1
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        3,
+        6,
+        3
+      ],
+      "columns": 16,
+      "rank": 16
+    },
+    {
+      "free_indices": [
+        4,
+        0,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        4,
+        0,
+        2
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        4,
+        0,
+        4
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        4,
+        0,
+        6
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        4,
+        1,
+        1
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        4,
+        1,
+        3
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        4,
+        1,
+        5
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        4,
+        2,
+        0
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        4,
+        2,
+        2
+      ],
+      "columns": 9,
+      "rank": 9
+    },
+    {
+      "free_indices": [
+        4,
+        2,
+        4
+      ],
+      "columns": 13,
+      "rank": 13
+    },
+    {
+      "free_indices": [
+        4,
+        2,
+        6
+      ],
+      "columns": 15,
+      "rank": 15
+    },
+    {
+      "free_indices": [
+        4,
+        3,
+        1
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        4,
+        3,
+        3
+      ],
+      "columns": 14,
+      "rank": 14
+    },
+    {
+      "free_indices": [
+        4,
+        3,
+        5
+      ],
+      "columns": 18,
+      "rank": 18
+    },
+    {
+      "free_indices": [
+        4,
+        4,
+        0
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        4,
+        4,
+        2
+      ],
+      "columns": 13,
+      "rank": 13
+    },
+    {
+      "free_indices": [
+        4,
+        4,
+        4
+      ],
+      "columns": 19,
+      "rank": 19
+    },
+    {
+      "free_indices": [
+        4,
+        5,
+        1
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        4,
+        5,
+        3
+      ],
+      "columns": 18,
+      "rank": 18
+    },
+    {
+      "free_indices": [
+        4,
+        6,
+        0
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        4,
+        6,
+        2
+      ],
+      "columns": 15,
+      "rank": 15
+    },
+    {
+      "free_indices": [
+        5,
+        0,
+        1
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        5,
+        0,
+        3
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        5,
+        0,
+        5
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        5,
+        1,
+        0
+      ],
+      "columns": 2,
+      "rank": 2
+    },
+    {
+      "free_indices": [
+        5,
+        1,
+        2
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        5,
+        1,
+        4
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        5,
+        1,
+        6
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        5,
+        2,
+        1
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        5,
+        2,
+        3
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        5,
+        2,
+        5
+      ],
+      "columns": 16,
+      "rank": 16
+    },
+    {
+      "free_indices": [
+        5,
+        3,
+        0
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        5,
+        3,
+        2
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        5,
+        3,
+        4
+      ],
+      "columns": 18,
+      "rank": 18
+    },
+    {
+      "free_indices": [
+        5,
+        4,
+        1
+      ],
+      "columns": 10,
+      "rank": 10
+    },
+    {
+      "free_indices": [
+        5,
+        4,
+        3
+      ],
+      "columns": 18,
+      "rank": 18
+    },
+    {
+      "free_indices": [
+        5,
+        5,
+        0
+      ],
+      "columns": 6,
+      "rank": 6
+    },
+    {
+      "free_indices": [
+        5,
+        5,
+        2
+      ],
+      "columns": 16,
+      "rank": 16
+    },
+    {
+      "free_indices": [
+        5,
+        6,
+        1
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        6,
+        0,
+        0
+      ],
+      "columns": 1,
+      "rank": 1
+    },
+    {
+      "free_indices": [
+        6,
+        0,
+        2
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        6,
+        0,
+        4
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        6,
+        0,
+        6
+      ],
+      "columns": 7,
+      "rank": 7
+    },
+    {
+      "free_indices": [
+        6,
+        1,
+        1
+      ],
+      "columns": 4,
+      "rank": 4
+    },
+    {
+      "free_indices": [
+        6,
+        1,
+        3
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        6,
+        1,
+        5
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        6,
+        2,
+        0
+      ],
+      "columns": 3,
+      "rank": 3
+    },
+    {
+      "free_indices": [
+        6,
+        2,
+        2
+      ],
+      "columns": 9,
+      "rank": 9
+    },
+    {
+      "free_indices": [
+        6,
+        2,
+        4
+      ],
+      "columns": 15,
+      "rank": 15
+    },
+    {
+      "free_indices": [
+        6,
+        3,
+        1
+      ],
+      "columns": 8,
+      "rank": 8
+    },
+    {
+      "free_indices": [
+        6,
+        3,
+        3
+      ],
+      "columns": 16,
+      "rank": 16
+    },
+    {
+      "free_indices": [
+        6,
+        4,
+        0
+      ],
+      "columns": 5,
+      "rank": 5
+    },
+    {
+      "free_indices": [
+        6,
+        4,
+        2
+      ],
+      "columns": 15,
+      "rank": 15
+    },
+    {
+      "free_indices": [
+        6,
+        5,
+        1
+      ],
+      "columns": 12,
+      "rank": 12
+    },
+    {
+      "free_indices": [
+        6,
+        6,
+        0
+      ],
+      "columns": 7,
+      "rank": 7
+    }
+  ],
+  "seconds": 15.232390399999986
+}

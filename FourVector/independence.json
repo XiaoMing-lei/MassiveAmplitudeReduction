@@ -1,0 +1,61 @@
+{
+  "basis_columns": 201,
+  "new_counts_by_derivative_degree": [
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      56
+    ],
+    [
+      4,
+      141
+    ]
+  ],
+  "cumulative_counts": [
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      60
+    ],
+    [
+      4,
+      201
+    ]
+  ],
+  "fixed_masses": [
+    2,
+    4,
+    2,
+    6
+  ],
+  "prime": 1000003,
+  "ranks_by_point": [
+    81,
+    137,
+    189,
+    193,
+    197,
+    201
+  ],
+  "full_column_rank": true,
+  "no_component_based_column_selection": true,
+  "evaluation_rows_per_kinematic_point": 81,
+  "saved_reductions_checked": 39945,
+  "equality_kinematic_points": 3,
+  "polarizations_per_equality_point": 3,
+  "denominators_nonzero": true,
+  "fresh_frozen_lookup_irreducible_columns": 201,
+  "universal_overlap_closure_claimed": false,
+  "all_alternative_reduction_choices_audited": false,
+  "catalog_parents": 61,
+  "minor_determinant": 566269,
+  "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922",
+  "reductions_sha256": "8b575f9697b0cf61245cd9baf3053bef05f6b98ad27cc4a9be462a10164540f8",
+  "validation": "Reevaluated the stored momenta, all basis columns and the rank minor. Checked every coordinate vector at three momentum configurations with three polarizations each."
+}

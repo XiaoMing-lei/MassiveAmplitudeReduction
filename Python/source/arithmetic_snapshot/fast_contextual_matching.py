@@ -289,7 +289,7 @@ class FastContextReducer(EfficientReducer):
         ml,mb,me=b.graph(mon)
         signature=Counter((c,tuple(sorted((ml[a],ml[z])))) for a,z,c in mb)
         for pid,ti,pattern,required in self.matching_derived_patterns(mon,signature):
-            if len(pattern[1])>=p.degree(mon) or any(signature[k]<v for k,v in required.items()):continue
+            if len(pattern[1])>p.degree(mon) or any(signature[k]<v for k,v in required.items()):continue
             parent=self.parents[pid];dkey=(pid,ti,mon)
             if dkey in self.derived_context_cache:
                 for contextual,rest,source in self.derived_context_cache[dkey]:accept(contextual,rest,source)

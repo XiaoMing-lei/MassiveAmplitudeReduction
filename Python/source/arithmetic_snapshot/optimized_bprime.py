@@ -63,7 +63,8 @@ class OptimizedReducer(VersionedReducer):
             selected = []
             for key, count in input_signature.items():
                 for ordinal, minimum, entry in self._pattern_postings.get(key, ()):
-                    if count >= minimum and len(entry[2][1]) < degree and all(
+                    # Pairing existing free slots can change a tensor at equal bracket degree.
+                    if count >= minimum and len(entry[2][1]) <= degree and all(
                             input_signature[k] >= v for k, v in entry[3].items()):
                         selected.append((ordinal, entry))
             selected.sort(key=lambda item: item[0])

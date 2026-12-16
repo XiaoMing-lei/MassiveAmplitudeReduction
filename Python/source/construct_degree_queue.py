@@ -43,11 +43,20 @@ class QueueReducer(prior.UngroupedReducer):
             self.presentation_event(pid,'update')
 
     def reduce(self,row,only_m=False,reverse=False,trace=False,max_steps=200000,
-               excluded_identities=frozenset(),degree_bound=None,potential_only=False):
+               excluded_identities=frozenset(),degree_bound=None,potential_only=False,
+               protected_monomial=None,minimum_order_class=None):
         pending,out,den,steps=dict(row),{},b.ONE,[];count=0
         while pending:
             if hasattr(self,'budget_check'):self.budget_check()
             head=max(pending,key=b.mkey)
+            if minimum_order_class is not None and b.mkey(head)[:2] < minimum_order_class:
+                # Each pending coefficient has already absorbed every change
+                # of denominator. The pending and emitted supports are disjoint.
+                out.update(pending)
+                break
+            if head == protected_monomial:
+                b.add_term(out,head,pending.pop(head))
+                continue
             # Once an irreducible top product survives, only its contraction
             # variants can still be potential heads. Preserve the entire tail.
             if potential_only and out:
@@ -302,7 +311,11 @@ class DegreeQueueConstruction(prior.UngroupedConstruction):
             task['steps']+=more;task['denominator']=b.pmul(task['denominator'],d2)
             row,factor,scale=p.primitive(result)
         self.timings['S_reduction_seconds']+=perf_counter()-tick
-        self.stats['S_polynomials']+=1
+        kind = task['proof'].get('kind')
+        contraction = kind == 'retained_rule_contraction'
+        counter = {'retained_rule_contraction': 'retained_rule_contractions_reduced',
+                   'open_epsilon_component': 'open_epsilon_components_reduced'}.get(kind, 'S_polynomials')
+        self.stats[counter]+=1
         if not row:
             task['status']='zero';self.stats['zero_remainders']+=1
         elif max(map(p.degree,row))>self.degree:
@@ -319,6 +332,7 @@ class DegreeQueueConstruction(prior.UngroupedConstruction):
             pid,new=self.engine.add_parent(row,proof)
             task['status']='retained';task['result_parent']=pid
             if new:self.stats['additional_parents']+=1
+            if new and contraction:self.stats['parents_from_retained_rule_contractions']+=1
         self.current_task=None
 
     def cache_rechecks(self):

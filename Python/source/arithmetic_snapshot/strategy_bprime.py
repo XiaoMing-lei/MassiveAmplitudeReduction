@@ -410,7 +410,15 @@ class Reducer:
         """Load only descendants previously requested and saved by B'."""
         count=0
         for rec in records:
-            row,factor,scale=p.primitive(read_row(rec['identity']))
+            versions = rec['source'].get('parent_revisions', ())
+            if any(pid >= len(self.parents) or not self.parents[pid].get('active', True)
+                   or self.parents[pid].get('revision', 0) != revision for pid, revision in versions):
+                continue
+            if rec['source'].get('keep_full_context'):
+                row,scale=b.primitive(read_row(rec['identity']))
+                factor=()
+            else:
+                row,factor,scale=p.primitive(read_row(rec['identity']))
             if not row:continue
             h=max(row,key=b.mkey);encoding=p.encode(row)
             if encoding not in self.cache_encodings[h]:
@@ -654,7 +662,7 @@ class Reducer:
         ml,mb,me=b.graph(mon)
         input_signature=Counter((c,tuple(sorted((ml[a],ml[z])))) for a,z,c in mb)
         for pid, ti, pattern, signature in self.matching_derived_patterns(mon, input_signature):
-            if len(pattern[1]) >= p.degree(mon) or any(input_signature[k]<v for k,v in signature.items()):
+            if len(pattern[1]) > p.degree(mon) or any(input_signature[k]<v for k,v in signature.items()):
                 continue
             parent = self.parents[pid]
             dkey=(pid,ti,mon)

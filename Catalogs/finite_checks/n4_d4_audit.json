@@ -1,0 +1,21 @@
+{
+  "checked": {
+    "0": 1,
+    "1": 12,
+    "2": 120,
+    "3": 976,
+    "4": 7170
+  },
+  "terminal": {
+    "0": 1,
+    "1": 12,
+    "2": 98,
+    "3": 548,
+    "4": 2389
+  },
+  "cold_per_input": true,
+  "replayed_minors": 199,
+  "rank_certificate": "Catalogs\\finite_checks\\n4_d4_rank.json",
+  "rank_file_sha256": "014de5f644f0cafc137601036776cf8b2997778df855f9f022d38790fb3b8c49",
+  "catalog_presentations_sha256": "3272f7734033bc3f426095da675bbec7518b2182529aaced051eb1328c9d0654"
+}

@@ -20,9 +20,12 @@ def grouped_tex(row, multiline=False):
         factors=[];sign=1
         for u in m:
             d,kind,ll,cc=u
-            if kind and d==2 and cc==(0,1):
-                # In the recorded determinant convention Tr([ij]<ji>)=-s_ij.
-                factors.append(r's_{'+''.join(map(str,ll))+'}');sign=-sign
+            if kind and d==2:
+                # A stored closed two-bracket unit is minus the physical trace.
+                # tr(p_i bar(p_j)) = 2 p_i.p_j = (p_i+p_j)^2 - m_i^2 - m_j^2.
+                i,j=ll
+                factors.append(rf'\operatorname{{tr}}(p_{{{i}}}\bar p_{{{j}}})')
+                sign=-sign
             elif not kind and d>1:
                 factors.append((r'\langle' if cc[0] else '[')+rf'\mathbf{{{ll[0]}}}|'+
                                r'\,'.join(rf'p_{{{i}}}' for i in ll[1:-1])+
@@ -178,7 +181,7 @@ def main():
             'benchmarks':results,'no_basis_construction':True}
     bp.save(path.parent/('benchmarks'+suffix+'.json'),report)
     text=['# B′: explicit manuscript benchmark reductions\n',
-          'Mass coefficients and scalar signs follow the manuscript sample code, with $s_{ij}=2p_i\\cdot p_j$. Outputs are reduced expressions; unrestricted uniqueness is not claimed.\n',
+          r'The two-spinor trace is \(\operatorname{tr}(p_i\bar p_j)=2p_i\cdot p_j\). The Mandelstam invariant is \(s_{ij}=(p_i+p_j)^2\). Uniqueness is sector dependent.'+'\n',
           '| Input | Terms | Cold seconds | Warm median seconds | Idempotent |\n|---|---:|---:|---:|---|']
     for r in results:text.append(f"| {r['name']} | {r['output_terms']} | {r['cold_seconds']:.6g} | {r['warm_median']:.6g} | {r['idempotent']} |")
     for r in results:

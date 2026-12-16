@@ -1,0 +1,26 @@
+{
+  "catalog": {
+    "original": 54,
+    "generated": 7
+  },
+  "all": {
+    "map": {
+      "inputs": 39945,
+      "terms": 1937892,
+      "lower_d_same_D": 804564
+    },
+    "steps": {
+      "inputs": 39744,
+      "terms": 109295,
+      "lower_d_same_D": 32502
+    }
+  },
+  "optimized": {
+    "map": {
+      "inputs": 14232,
+      "terms": 514085,
+      "lower_d_same_D": 204153
+    },
+    "steps": null
+  }
+}

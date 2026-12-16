@@ -103,11 +103,13 @@ class DiskOvernight(original.Overnight):
         with gzip.open(temporary/'state.pkl.gz','wb',compresslevel=1) as stream:
             pickle.dump({'task':state,'engine':engine},stream,protocol=5)
         report=self.report(status)
-        original.atomic_json(temporary/'catalog.json',{'summary':report,
+        write_catalog = getattr(self, 'write_catalog', original.atomic_json)
+        write_catalog(temporary/'catalog.json',{'summary':report,
             'parents':[r for r in self.engine.parents if r['active']],
             'history_records':self.engine.parents,'journal':self.engine.journal,
             'full_search_archive':None,'checkpoint_state':'state.pkl.gz',
-            'route_storage':'records.sqlite3'})
+            'route_storage':'records.sqlite3',
+            **(self.catalog_extras() if hasattr(self, 'catalog_extras') else {})})
         os.replace(temporary,directory)
         self.timings['checkpoint_io_seconds']+=perf_counter()-tick
         self.memory_state=original.memory(); report=self.report(status)

@@ -1,0 +1,25 @@
+{
+  "full_columns": 39945,
+  "optimized_candidates": 13107,
+  "comparison": "Exact equality of the numerator polynomials after cross-multiplication by denominators",
+  "extra_columns": 1125,
+  "compared": 14232,
+  "mismatches": 0,
+  "derivative_counts_full": {
+    "4": 38904,
+    "2": 1032,
+    "0": 9
+  },
+  "derivative_counts_optimized": {
+    "4": 12462,
+    "2": 636,
+    "0": 9
+  },
+  "sha256": {
+    "Catalogs/n4_d8.json": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922",
+    "FourVector/reductions.jsonl.gz": "8b575f9697b0cf61245cd9baf3053bef05f6b98ad27cc4a9be462a10164540f8",
+    "FourVector/optimized/coordinates.jsonl.gz": "4bfacfadeabdb8382f643a8ba450a29c79ccbad62b9dfa48e01748e42b996a8f",
+    "FourVector/basis.json": "b4663fa6f24edcf4dde9158680a121c99ef66776759fb066e077a31a1fb41bcb",
+    "FourVector/p_basis.json": "687f38603cef8f6edfe75979879454ce8a92d1cc81a9da97af7054cb4d27f277"
+  }
+}

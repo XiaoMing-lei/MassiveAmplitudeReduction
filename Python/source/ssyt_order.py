@@ -6,6 +6,7 @@ process using the frozen arithmetic snapshot alongside it.
 from functools import lru_cache
 
 STRUCTURAL_KEY = None
+TENSOR_ORDER = None
 
 
 @lru_cache(maxsize=50000)
@@ -21,13 +22,27 @@ def unbolded(mon):
 @lru_cache(maxsize=50000)
 def key(mon):
     old = STRUCTURAL_KEY(mon)
+    bound = len(old[1])
+    if old[0] > bound:
+        long_units = [unit for unit in mon if unit[0] > bound]
+        if long_units:
+            lengths = tuple(sorted((unit[0] for unit in long_units), reverse=True))
+            groups = [[unit for unit in long_units if unit[0] == length]
+                      for length in dict.fromkeys(lengths)]
+            # At fixed total degree, any length above the table ranks above
+            # every in-table histogram. Preserve existing keys and checkpoints.
+            histogram = (old[0] + 1, lengths, old[1])
+            trace_counts = tuple(-sum(unit[1] for unit in group) for group in groups)
+            fillings = tuple(tuple(sorted(TENSOR_ORDER.unit_key(u) for u in group)) for group in groups)
+            old = old[0], histogram, trace_counts + old[2], fillings + old[3]
     # At equal total degree, ascending factor-list lex is the negative
     # exponent comparison from the smallest bracket variable upwards.
     return old[0], unbolded(mon), old[1:]
 
 
 def install(b):
-    global STRUCTURAL_KEY
+    global STRUCTURAL_KEY, TENSOR_ORDER
+    TENSOR_ORDER = b.order
     if STRUCTURAL_KEY is None:
         STRUCTURAL_KEY = b.mkey
     key.cache_clear()

@@ -18,10 +18,10 @@ b, p, direct = c.b, c.p, c.direct
 
 
 class OverlapCappedConstruction(timed.PhaseTimedConstruction):
-    def __init__(self, n, degree, out, *args, **kwargs):
+    def __init__(self, n, degree, out, *args, overlap_degree=None, **kwargs):
         if n > 4:
             masses.install()
-        self.overlap_degree_cap = degree+1
+        self.overlap_degree_cap = degree+1 if overlap_degree is None else overlap_degree
         super().__init__(n, degree, out, *args, **kwargs)
         self.set_scope()
 
@@ -32,13 +32,13 @@ class OverlapCappedConstruction(timed.PhaseTimedConstruction):
             overlap_cap_definition='Degree of the complete normalized common tensor monomial, before cancellation and common-factor removal',
             parent_and_output_degree_cap=self.degree,
             common_overlap_cutoff_is_not_parent_cutoff=True,
-            algorithm_unchanged_from='Shared-storage v3.2 except requested common-overlap cap D+1 and omission of final offline contextual preparation',
+            algorithm_unchanged_from='Shared-storage v3.2 with a common-overlap cap and no final offline contextual preparation',
             final_context_preparation=False,
             prepared_descendant_table=False,
             amplitude_context_preparation='Requested RHS preparation at query time remains required',
             completion_scope='All queued work from admitted parent overlaps and incremental propagation; excludes extra searches induced by the omitted final context-preparation pass',
             finite_scope_only=True,
-            above_bound_work='All admitted S tasks are reduced, including S degrees above D; only common overlaps above D+1 are excluded',
+            above_bound_work='All admitted S tasks are reduced, including S degrees above D; overlaps above common_input_degree_cap are excluded',
             frame_generation='Enumerates original overlap frames; filters normalized common inputs before contextual substitution',
             raw_graph_degree_pruning=False)
 

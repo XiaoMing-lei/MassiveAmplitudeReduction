@@ -1,22 +1,73 @@
 Notebook[{Cell["Massive amplitude reduction", "Title"], 
-  Cell["1. Load package", "Section"], Cell["Evaluate the cells in order in a \
-fresh kernel. Keep the four package files and the catalog/data files beside \
-this notebook. Loading is separate from reduction. These examples use \
-supplied prepared replacements; new contraction patterns can take longer.", 
-   "Text"], Cell[BoxData[RowBox[{"Block", "[", 
+  Cell["1. Load the package and check the catalogs", "Section"], 
+  Cell["Evaluate the cells in order in a fresh kernel. Keep this notebook in \
+the Mathematica directory. The package loads the four-point parents first. \
+All files are read relative to the notebook.", "Text"], 
+  Cell[BoxData[RowBox[{"Block", "[", 
       RowBox[{RowBox[{"{", RowBox[{"MassiveTensorReduction`$LoadPreparedTable\
 ", "=", "False"}], "}"}], ",", RowBox[{"Get", "[", 
           RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[
                  {"NotebookDirectory", "[", "]"}], ",", 
                 "\"MassiveTensorReduction.m\""}], "}"}], "]"}], "]"}]}], 
-      "]"}]], "Input"], Cell["2. Input", "Section"], 
-  Cell["A1: four massive vectors with an open chain (degree 6). A2: fermions \
-on legs 1 and 4, massive vectors on legs 2 and 3, with a closed trace (degree \
-7). A3: four massive vectors and a scalar on leg 5 (degree 6). Every input \
-factor participates in the reduction. SpinorChain and TensorTrace use \
-starting chirality 1 for angle and 0 for square; subsequent brackets \
-alternate. All trace indices are contracted. The convention is s[i,j] = 2 \
-p_i.p_j.", "Text"], 
+      "]"}]], "Input"], 
+  Cell[BoxData[RowBox[{RowBox[{"loadCatalog", "[", "n_Integer", "]"}], ":=", 
+      RowBox[{"Module", "[", RowBox[
+         {RowBox[{"{", RowBox[{"file", ",", "status"}], "}"}], ",", 
+          RowBox[{RowBox[{"file", "=", RowBox[{"FileNameJoin", "[", 
+                RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], 
+                    ",", RowBox[{"\"NativeRules_n\"", "<>", RowBox[
+                       {"ToString", "[", "n", "]"}], "<>", "\".json\""}]}], 
+                  "}"}], "]"}]}], ";", RowBox[{"status", "=", 
+              RowBox[{"LoadRuleCatalog", "[", "file", "]"}]}], ";", 
+            RowBox[{"If", "[", RowBox[{RowBox[{RowBox[{"!", RowBox[
+                     {"AssociationQ", "[", "status", "]"}]}], "||", 
+                  RowBox[{RowBox[{"status", "[", "\"Particles\"", "]"}], 
+                    "=!=", "n"}], "||", RowBox[{RowBox[{"status", "[", 
+                      "\"Rules\"", "]"}], "=!=", RowBox[{"Lookup", "[", 
+                      RowBox[{RowBox[{"Association", "[", RowBox[{RowBox[
+                          {"3", "\[Rule]", "23"}], ",", RowBox[{"4", 
+                          "\[Rule]", "61"}], ",", RowBox[{"5", "\[Rule]", 
+                          "135"}], ",", RowBox[{"6", "\[Rule]", "255"}]}], 
+                          "]"}], ",", "n"}], "]"}]}]}], ",", RowBox[
+                 {RowBox[{"Print", "[", RowBox[
+                     {"\"Catalog check failed for \"", ",", "n", ",", 
+                      "\" legs. \"", ",", "status"}], "]"}], ";", 
+                  RowBox[{"Abort", "[", "]"}]}]}], "]"}], ";", "status"}]}], 
+        "]"}]}]], "Input"], Cell["The table reports the load time for each \
+catalog. The four-point catalog is active after this check. Use \
+loadCatalog[3], loadCatalog[4], loadCatalog[5] or loadCatalog[6] to switch \
+before reducing your own input.", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"catalogTimes", "=", 
+        RowBox[{"Table", "[", RowBox[{RowBox[{"AbsoluteTiming", "[", 
+              RowBox[{"loadCatalog", "[", "n", "]"}], "]"}], ",", 
+            RowBox[{"{", RowBox[{"n", ",", RowBox[{"{", RowBox[{"3", ",", 
+                    "5", ",", "6", ",", "4"}], "}"}]}], "}"}]}], "]"}]}], 
+      ";", RowBox[{"Grid", "[", RowBox[{RowBox[{"Prepend", "[", 
+            RowBox[{RowBox[{"Sort", "[", RowBox[{RowBox[{"(", RowBox[
+                     {RowBox[{"{", RowBox[{RowBox[{RowBox[{"#1", 
+                          "\[LeftDoubleBracket]", "2", 
+                          "\[RightDoubleBracket]"}], "[", "\"Particles\"", 
+                          "]"}], ",", RowBox[{RowBox[{"#1", 
+                          "\[LeftDoubleBracket]", "2", 
+                          "\[RightDoubleBracket]"}], "[", "\"Rules\"", "]"}], 
+                          ",", RowBox[{RowBox[{"#1", "\[LeftDoubleBracket]", 
+                          "2", "\[RightDoubleBracket]"}], "[", 
+                          "\"PreparedDataLoaded\"", "]"}], ",", RowBox[
+                          {"#1", "\[LeftDoubleBracket]", "1", 
+                          "\[RightDoubleBracket]"}]}], "}"}], "&"}], ")"}], 
+                  "/@", "catalogTimes"}], "]"}], ",", RowBox[{"{", 
+                RowBox[{"\"Legs\"", ",", "\"Parents\"", ",", 
+                  "\"Example table\"", ",", "\"Load time (s)\""}], "}"}]}], 
+            "]"}], ",", RowBox[{"Alignment", "\[Rule]", "Left"}], ",", 
+          RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]}]], "Input"], 
+  Cell["2. Enter amplitudes", "Section"], Cell["A1 contains four massive \
+vectors and an open chain at bracket degree 6. A2 contains two fermions, two \
+massive vectors and a four-momentum trace at degree 7. A3 adds a scalar on \
+leg 5 to four massive vectors at degree 6.", "Text"], 
+  Cell["Use ab and sb for angle and square brackets. SpinorChain starts with \
+angle for 1 and square for 0. TensorTrace contracts all indices and starts \
+with angle by default. TensorTrace[{i,j}] is twice the Lorentz scalar product \
+of the two momenta.", "Text"], 
   Cell[BoxData[RowBox[{RowBox[{"inputs", "=", 
         RowBox[{"{", RowBox[{RowBox[{RowBox[{"ab", "[", RowBox[{"1", ",", 
                   "2"}], "]"}], " ", RowBox[{"sb", "[", RowBox[{"2", ",", 
@@ -27,44 +78,42 @@ p_i.p_j.", "Text"],
             RowBox[{RowBox[{"ab", "[", RowBox[{"1", ",", "4"}], "]"}], " ", 
               SuperscriptBox[RowBox[{"ab", "[", RowBox[{"2", ",", "3"}], 
                  "]"}], "2"], " ", RowBox[{"TensorTrace", "[", 
-                RowBox[{RowBox[{"{", RowBox[{"1", ",", "2", ",", "3", ",", 
-                      "4"}], "}"}], ",", "0"}], "]"}]}], ",", 
-            RowBox[{RowBox[{"ab", "[", RowBox[{"1", ",", "2"}], "]"}], " ", 
-              RowBox[{"ab", "[", RowBox[{"3", ",", "4"}], "]"}], " ", 
-              RowBox[{"sb", "[", RowBox[{"1", ",", "3"}], "]"}], " ", 
-              RowBox[{"sb", "[", RowBox[{"2", ",", "4"}], "]"}], " ", 
-              RowBox[{"s", "[", RowBox[{"1", ",", "5"}], "]"}]}]}], "}"}]}], 
-      ";"}]], "Input"], 
+                RowBox[{"{", RowBox[{"2", ",", "3", ",", "4", ",", "1"}], 
+                  "}"}], "]"}]}], ",", RowBox[{RowBox[{"ab", "[", 
+                RowBox[{"1", ",", "2"}], "]"}], " ", RowBox[{"ab", "[", 
+                RowBox[{"3", ",", "4"}], "]"}], " ", RowBox[{"sb", "[", 
+                RowBox[{"1", ",", "3"}], "]"}], " ", RowBox[{"sb", "[", 
+                RowBox[{"2", ",", "4"}], "]"}], " ", RowBox[{"TensorTrace", 
+                "[", RowBox[{"{", RowBox[{"1", ",", "5"}], "}"}], "]"}]}]}], 
+          "}"}]}], ";"}]], "Input"], 
   Cell[BoxData[RowBox[{"Column", "[", RowBox[{"AmplitudeForm", "/@", 
-        "inputs"}], "]"}]], "Input"], Cell["3. Reduce", "Section"], 
-  Cell["The catalog is switched automatically for each example. \
-AutoSavePreparedData -> False preserves the supplied files. ReductionTrace -> \
-True records the successive applications, including the derivation behind a \
-prepared replacement.", "Text"], 
+        "inputs"}], "]"}]], "Input"], Cell["3. Reduce the three inputs", 
+   "Section"], Cell["A1 and A2 use the four-point catalog. A3 uses the \
+five-point catalog. The bundled application tables speed up these examples. \
+Set UsePreparedData -> False in AmplitudeReduce to prepare each replacement \
+from the parents. This may take several minutes.", "Text"], 
   Cell[BoxData[RowBox[{RowBox[{"particleCounts", "=", 
         RowBox[{"{", RowBox[{"4", ",", "4", ",", "5"}], "}"}]}], ";", 
-      RowBox[{"currentParticles", "=", "0"}], ";", 
       RowBox[{"runs", "=", RowBox[{"Table", "[", 
           RowBox[{RowBox[{RowBox[{"If", "[", RowBox[{RowBox[
-                   {"currentParticles", "=!=", RowBox[{"particleCounts", 
-                      "\[LeftDoubleBracket]", "i", 
-                      "\[RightDoubleBracket]"}]}], ",", RowBox[
-                   {RowBox[{"LoadRuleCatalog", "[", RowBox[{"FileNameJoin", 
-                        "[", RowBox[{"{", RowBox[{RowBox[
-                          {"NotebookDirectory", "[", "]"}], ",", RowBox[
-                          {"\"NativeRules_n\"", "<>", RowBox[{"ToString", 
-                          "[", RowBox[{"particleCounts", 
-                          "\[LeftDoubleBracket]", "i", 
-                          "\[RightDoubleBracket]"}], "]"}], "<>", 
-                          "\".json\""}]}], "}"}], "]"}], "]"}], ";", 
-                    RowBox[{"currentParticles", "=", RowBox[
-                       {"particleCounts", "\[LeftDoubleBracket]", "i", 
-                        "\[RightDoubleBracket]"}]}]}]}], "]"}], ";", 
-              RowBox[{"AmplitudeReduce", "[", RowBox[{RowBox[{"inputs", 
-                    "\[LeftDoubleBracket]", "i", "\[RightDoubleBracket]"}], 
-                  ",", RowBox[{"ReductionTrace", "\[Rule]", "True"}], ",", 
-                  RowBox[{"AutoSavePreparedData", "\[Rule]", "False"}]}], 
-                "]"}], ";", "$LastAmplitudeReduction"}], ",", 
+                   {RowBox[{"i", "\[Equal]", "1"}], "||", RowBox[
+                     {RowBox[{"particleCounts", "\[LeftDoubleBracket]", "i", 
+                        "\[RightDoubleBracket]"}], "=!=", RowBox[
+                       {"particleCounts", "\[LeftDoubleBracket]", RowBox[
+                         {"i", "-", "1"}], "\[RightDoubleBracket]"}]}]}], 
+                  ",", RowBox[{"loadCatalog", "[", RowBox[{"particleCounts", 
+                      "\[LeftDoubleBracket]", "i", "\[RightDoubleBracket]"}], 
+                    "]"}]}], "]"}], ";", RowBox[{"AmplitudeReduce", "[", 
+                RowBox[{RowBox[{"inputs", "\[LeftDoubleBracket]", "i", 
+                    "\[RightDoubleBracket]"}], ",", RowBox[{"ReductionTrace", 
+                    "\[Rule]", "True"}], ",", RowBox[{"AutoSavePreparedData", 
+                    "\[Rule]", "False"}]}], "]"}], ";", RowBox[{"If", "[", 
+                RowBox[{RowBox[{"!", RowBox[{"TrueQ", "[", RowBox[
+                       {"$LastAmplitudeReduction", "[", "\"Completed\"", 
+                        "]"}], "]"}]}], ",", RowBox[{RowBox[{"Print", "[", 
+                      RowBox[{"\"Reduction failed for A\"", ",", "i"}], 
+                      "]"}], ";", RowBox[{"Abort", "[", "]"}]}]}], "]"}], 
+              ";", "$LastAmplitudeReduction"}], ",", 
             RowBox[{"{", RowBox[{"i", ",", RowBox[{"Length", "[", "inputs", 
                   "]"}]}], "}"}]}], "]"}]}], ";"}]], "Input"], 
   Cell[BoxData[RowBox[{RowBox[{"results", "=", 
@@ -73,25 +122,34 @@ prepared replacement.", "Text"],
         RowBox[{RowBox[{"AnyTrue", "[", RowBox[{"results", ",", "FailureQ"}], 
             "]"}], ",", RowBox[{RowBox[{"Print", "[", "results", "]"}], ";", 
             RowBox[{"Abort", "[", "]"}]}]}], "]"}], ";"}]], "Input"], 
-  Cell["4. Results", "Section"], 
+  Cell["4. Inspect the results", "Section"], 
   Cell[BoxData[RowBox[{"Column", "[", RowBox[{"AmplitudeForm", "/@", 
-        "results"}], "]"}]], "Input"], Cell["Expected collected term counts: \
-15, 22, 31. Expected sequential derivation lengths: 14, 24, 37. All three \
-outputs have denominator one. These are finite-catalog reductions; the \
-examples alone do not establish uniqueness throughout each particle sector.", 
-   "Text"], Cell[BoxData[RowBox[{"Lookup", "[", 
-      RowBox[{"runs", ",", "\"Seconds\""}], "]"}]], "Input"], 
-  Cell["Times above exclude catalog loading and include tracing. They depend \
-on the local machine and use the supplied preparations.", "Text"], 
-  Cell["Inspect a reduction", "Subsection"], Cell["Choose exampleIndex = 1, 2 \
-or 3. Reload its catalog so the viewer uses the corresponding rule labels.", 
+        "results"}], "]"}]], "Input"], Cell["Reduction times include tracing \
+and exclude loading. Each row reports the number of displayed replacements \
+and the elapsed time on this machine.", "Text"], 
+  Cell[BoxData[RowBox[{"Grid", "[", 
+      RowBox[{RowBox[{"Prepend", "[", RowBox[
+           {RowBox[{"Table", "[", RowBox[{RowBox[{"{", RowBox[
+                   {RowBox[{"\"A\"", "<>", RowBox[{"ToString", "[", "i", 
+                        "]"}]}], ",", RowBox[{RowBox[{"runs", 
+                        "\[LeftDoubleBracket]", "i", 
+                        "\[RightDoubleBracket]"}], "[", "\"DisplayedSteps\"", 
+                      "]"}], ",", RowBox[{RowBox[{"runs", 
+                        "\[LeftDoubleBracket]", "i", 
+                        "\[RightDoubleBracket]"}], "[", "\"Seconds\"", 
+                      "]"}]}], "}"}], ",", RowBox[{"{", RowBox[{"i", ",", 
+                    RowBox[{"Length", "[", "runs", "]"}]}], "}"}]}], "]"}], 
+            ",", RowBox[{"{", RowBox[{"\"Input\"", ",", "\"Steps\"", ",", 
+                "\"Reduction time (s)\""}], "}"}]}], "]"}], ",", 
+        RowBox[{"Alignment", "\[Rule]", "Left"}], ",", 
+        RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]], "Input"], 
+  Cell["Inspect a reduction", "Subsection"], Cell["Set exampleIndex to 1, 2 \
+or 3. Move the slider to inspect a replacement and its catalog rule number.", 
    "Text"], Cell[BoxData[RowBox[{RowBox[{"exampleIndex", "=", "1"}], ";", 
-      RowBox[{"LoadRuleCatalog", "[", RowBox[{"FileNameJoin", "[", 
-          RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", 
-              RowBox[{"\"NativeRules_n\"", "<>", RowBox[{"ToString", "[", 
-                  RowBox[{"particleCounts", "\[LeftDoubleBracket]", 
-                    "exampleIndex", "\[RightDoubleBracket]"}], "]"}], "<>", 
-                "\".json\""}]}], "}"}], "]"}], "]"}], ";", 
-      RowBox[{"ReductionSteps", "[", RowBox[{"runs", "\[LeftDoubleBracket]", 
-          "exampleIndex", "\[RightDoubleBracket]"}], "]"}]}]], "Input"]}, 
- WindowTitle -> "AmplitudeReduce examples", StyleDefinitions -> "Default.nb"]
+      RowBox[{"loadCatalog", "[", RowBox[{"particleCounts", 
+          "\[LeftDoubleBracket]", "exampleIndex", "\[RightDoubleBracket]"}], 
+        "]"}], ";", RowBox[{"ReductionSteps", "[", 
+        RowBox[{"runs", "\[LeftDoubleBracket]", "exampleIndex", 
+          "\[RightDoubleBracket]"}], "]"}]}]], "Input"]}, 
+ WindowTitle -> "Massive amplitude reduction", 
+ StyleDefinitions -> "Default.nb"]

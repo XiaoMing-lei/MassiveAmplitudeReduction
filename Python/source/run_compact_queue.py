@@ -75,12 +75,23 @@ class CompactOvernight(disk_run.DiskOvernight):
         return report
 
 
-def main(runner_class=CompactOvernight):
+def main(runner_class=CompactOvernight, *, select_overlap_degree=False):
     parser=argparse.ArgumentParser();parser.add_argument('--out',required=True)
     parser.add_argument('--particles',type=int,default=4);parser.add_argument('--degree',type=int,default=8)
     parser.add_argument('--resume',action='store_true');parser.add_argument('--migrate-only',action='store_true')
     parser.add_argument('--memo-limit',type=int,default=20000)
-    args=parser.parse_args();out=Path(args.out).resolve();out.mkdir(parents=True,exist_ok=args.resume)
+    if select_overlap_degree:
+        parser.add_argument('--overlap-degree', type=int, metavar='D',
+                            help='maximum degree of a common overlap (default: --degree plus one)')
+    args=parser.parse_args()
+    bounds = {}
+    if select_overlap_degree and args.overlap_degree is not None:
+        if args.overlap_degree < 1:
+            parser.error('--overlap-degree must be positive')
+        if args.resume:
+            parser.error('resume with --out and --resume only; the checkpoint supplies the degree bounds')
+        bounds['overlap_degree'] = args.overlap_degree
+    out=Path(args.out).resolve();out.mkdir(parents=True,exist_ok=args.resume)
     control=out/'control.json'
     if control.exists() and json.loads(control.read_text()).get('action')=='pause':raise RuntimeError('A pause is pending')
     lock=out/'run.lock'
@@ -89,7 +100,7 @@ def main(runner_class=CompactOvernight):
     try:
         previous_compaction=(json.loads((out/'latest_checkpoint.json').read_text())['timings'].get(
             'identifier_compaction_seconds',0) if args.resume else 0)
-        task=runner_class.restore(out) if args.resume else runner_class(args.particles,args.degree,out,memo_limit=args.memo_limit)
+        task=runner_class.restore(out) if args.resume else runner_class(args.particles,args.degree,out,memo_limit=args.memo_limit,**bounds)
         if not args.resume:task.install_store(migrate=True)
         task.protected_checkpoint_generations=(4,)
         original.atomic_json(out/'process.json',{'pid':os.getpid(),'status':'identifier_conversion' if args.migrate_only else 'running',

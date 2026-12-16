@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the exact bytes of the catalog, data and source files used in SHA-256 checks.
+*.json -text
+Python/source/run_prepared_overlaps.py -text
+*.gz binary
+*.pdf binary

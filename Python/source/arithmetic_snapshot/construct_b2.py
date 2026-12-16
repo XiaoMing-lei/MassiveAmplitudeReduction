@@ -94,7 +94,7 @@ class B2Reducer(OptimizedReducer):
         ml,mb,me=b.graph(mon)
         input_signature=Counter((c,tuple(sorted((ml[a],ml[z])))) for a,z,c in mb)
         for pid, ti, pattern, signature in self.matching_derived_patterns(mon, input_signature):
-            if len(pattern[1]) >= p.degree(mon) or any(input_signature[k]<v for k,v in signature.items()):
+            if len(pattern[1]) > p.degree(mon) or any(input_signature[k]<v for k,v in signature.items()):
                 continue
             parent = self.parents[pid]
             dkey=(pid,ti,mon)

@@ -1,97 +1,180 @@
-# Massive amplitude reduction
+# Reducing Massive Scattering Amplitudes to Normal Form
 
-Keep the folder structure intact. Python constructs catalogs; Mathematica reduces supplied amplitudes. Python also reproduces the four-vector basis and all candidate reductions described below.
+Start with [the Mathematica notebook](Mathematica/AmplitudeReduceExamples.nb) to inspect an amplitude reduction, [the identity catalog](Catalogs/generated_identities.pdf) to read the rules, or [the four-vector basis](FourVector/BASIS.md) to look up a basis element. The [conventions](CONVENTIONS.md) specify the spinor, trace and Young-operator normalizations.
 
-## Mathematica examples
+The [algorithm and validation guide](ALGORITHM.md) gives pseudocode for ordering, preparation, overlap selection and amplitude reduction. It also describes how to reproduce the independent rank tests at five and six points.
 
-Open Mathematica/AmplitudeReduceExamples.nb and evaluate its input cells in order in a fresh kernel (Wolfram 14.2). It runs the three manuscript benchmarks: a four-vector open chain, a two-fermion/two-vector trace, and a five-point four-vector/scalar amplitude, with interactive reduction histories. Expected collected term counts are 15, 22, 31, and sequential derivation lengths are 14, 24, 37. Keep the four accompanying .m packages and JSON data together. Initial loading is separate from reduction.
+Run the Python constructor with [catalog_constructor.py](Python/catalog_constructor.py), which calls the class `OpenIndexConstruction` in [run_prepared_overlaps.py](Python/source/run_prepared_overlaps.py). Run the Python reducer with [reduce_amplitude.py](Python/source/reduce_amplitude.py), which uses `ReducedContextualReducer` in [run_minimal_contextual_reduced.py](Python/source/run_minimal_contextual_reduced.py). The Mathematica package [MassiveTensorReduction.m](Mathematica/MassiveTensorReduction.m) implements `AmplitudeReduce` using the supplied catalogs.
 
-The default catalog is four-point. After loading the package, select any supplied catalog using:
+## Reduce an amplitude
 
-```wolfram
-LoadRuleCatalog[FileNameJoin[{NotebookDirectory[], "NativeRules_n3.json"}]]
-```
+The three examples use the same inputs and [exact reference outputs](examples/reference.json) in Python and Mathematica.
 
-Replace n3 with n4 or n5 to switch particle count. Switching catalogs clears the previous in-memory preparations and loads compatible supplied preparations.
+| Input | External particles | Example | Catalog | Steps | Output terms |
+|---|---|---|---|---:|---:|
+| [A1](examples/A1.json) | Four massive vectors | Open spinor chain used in the sampling benchmark | Four-point | 14 | 15 |
+| [A2](examples/A2.json) | Fermions on legs 1 and 4, vectors on legs 2 and 3 | Four-momentum trace | Four-point | 28 | 22 |
+| [A3](examples/A3.json) | Four massive vectors and a scalar on leg 5 | Two-momentum trace | Five-point | 44 | 31 |
 
-Use ab[i,j], sb[i,j], s[i,j] = 2 p_i.p_j, SpinorChain and TensorTrace as illustrated in the notebooks. Masses remain symbolic. AmplitudeReduce[amp, AutoSavePreparedData -> False] returns the reduced expression without saving newly prepared replacements. UsePreparedData -> False bypasses existing preparations for that query; preparing new contractions can be substantially slower, particularly at five points. The implementation accepts bracket degree up to 16, but this is not a guarantee of complete catalog coverage. Generic five-point native preparation remains experimental.
+The step counts refer to the Python commands and the notebook's bundled application tables. Mathematica can prepare applications independently. It may choose a different sequence of replacements. The tests compare the complete polynomials.
 
-By default, compatible preparations are reused for the same complete tensor monomial and contraction pattern. Enabling automatic saving merges new preparations into an existing compatible preparation file. No three-point preparation file is bundled; its preparations are held in memory. ReductionSteps displays recorded histories. PreparationProofs.json contains the derivations behind supplied prepared applications, not additional independent rules.
+### Mathematica
 
-## Python catalog construction
+Keep the folder structure intact. In a fresh kernel, open [AmplitudeReduceExamples.nb](Mathematica/AmplitudeReduceExamples.nb) and evaluate its cells in order. The first section checks all four catalogs and reports their loading times. Use the slider in the last cell to inspect each step of A1, A2 or A3. The notebook and package run without Python.
 
-From the Python directory, use Python 3 with SymPy:
+To reduce a new input, evaluate the first section and select the catalog for the number of external particles. For example,
 
-```sh
-python -m venv .venv
-# Activate .venv for your operating system.
-python -m pip install -r requirements.txt
-python source/run_compact_queue.py --particles 3 --degree 4 --out runs/n3_d4
-python source/run_compact_queue.py --particles 4 --degree 8 --out runs/n4_d8
-python source/run_parallel_s_capped.py --particles 5 --degree 6 --workers 1 --s-workers 1 --out runs/n5_d6
-```
+~~~wolfram
+loadCatalog[4];
+amp = ab[1, 2] sb[2, 3] sb[3, 4] SpinorChain[{1, 3, 2, 4}, 1];
+AmplitudeReduce[amp, ReductionTrace -> True, AutoSavePreparedData -> False];
+ReductionSteps[]
+~~~
 
-Use a new output directory for each fresh construction. Add --resume to the same command to continue a saved run. Construction can take hours and substantial disk space. Keep the complete generated run directory for resumption.
+Use `loadCatalog[3]`, `loadCatalog[5]` or `loadCatalog[6]` for the other multiplicities. Only the four- and five-point examples have bundled application tables. A value of `False` under *Example table* is expected at three and six points. The package prepares missing applications from the loaded parents. `UsePreparedData -> False` starts with empty application caches. `AutoSavePreparedData -> False` keeps the supplied files unchanged.
 
-The degree argument bounds retained-rule degree. The five-point driver additionally bounds common overlaps at degree seven. The supplied four-point catalog was extracted from the extended degree-eight run, with 179 retained identities through degree six. The compact catalogs are reference outputs, not restart checkpoints; their summaries record the finite search scope and stopping status. Finite searches do not establish unrestricted completeness.
+The public bracket input symmetrizes the remaining free indices on each external leg. Internally, the reducer keeps the ordered slots of generated identities until the specified contractions have been applied. For tensors with separately labelled external slots, use the Python routines in [open_tensor.py](Python/source/open_tensor.py).
 
-The source directory retains the imported dependencies of the two construction drivers. Its other modules are implementation dependencies, not additional commands readers need to run.
+### Python
 
-## Supplied data
+Run commands from the directory containing this README with Python 3.11 or later. Install the [dependencies](Python/requirements.txt) once. Leave assertions enabled for the verification scripts.
 
-Catalogs/n3_d4.json, n4_d6.json and n5_d6.json contain 27, 179 and 1077 identity records, respectively, in construction format. Mathematica uses separate indexed exports: NativeRules_n3.json, NativeRules_n4.json and NativeRules_n5.json. The construction exports cannot be substituted directly for these Mathematica files.
+~~~sh
+python -m pip install -r Python/requirements.txt
+python Python/source/reduce_amplitude.py Catalogs/n4_d8.json examples/A1.json
+python Python/source/reduce_amplitude.py Catalogs/n4_d8.json examples/A2.json
+python Python/source/reduce_amplitude.py Catalogs/n5_d10.json examples/A3.json
+~~~
 
-The `Catalogs/n3_d8_validation` folder records a separate degree-eight three-point search. Its `comparison.json` confirms that the 27 retained parent identities agree with `n3_d4.json`, with no new identities through degree eight; `durable_verification.json` records replay and validation checks, and `catalog.json` gives the exact search scope and output. These records do not extend the stated search to arbitrary additional spectator contractions.
+Each command prints the numerator, common denominator and number of replacements. Each input is a list of monomial and coefficient pairs. A factor is encoded as `[bracket degree, trace flag, particle labels, chiralities]`. The trace flag is 0 for an open chain and 1 for a trace. Chirality is 1 for angle and 0 for square. A mass polynomial is a list of `[mass exponents, integer coefficient]` pairs. The serialized trace sign is explained in [CONVENTIONS.md](CONVENTIONS.md).
 
-## Four-vector basis construction and all candidate reductions
+## Catalogs and Table I
 
-From `Python`, with the same dependencies installed above, run:
+| Legs | Python | Mathematica | Original | Generated | Total |
+|---:|---|---|---:|---:|---:|
+| 3 | [n3_d6.json](Catalogs/n3_d6.json) | [NativeRules_n3.json](Mathematica/NativeRules_n3.json) | 21 | 2 | 23 |
+| 4 | [n4_d8.json](Catalogs/n4_d8.json) | [NativeRules_n4.json](Mathematica/NativeRules_n4.json) | 54 | 7 | 61 |
+| 5 | [n5_d10.json](Catalogs/n5_d10.json) | [NativeRules_n5.json](Mathematica/NativeRules_n5.json) | 115 | 20 | 135 |
+| 6 | [n6_indexed.json](Catalogs/n6_indexed.json) | [NativeRules_n6.json](Mathematica/NativeRules_n6.json) | 216 | 39 | 255 |
 
-```sh
-python basis/construct_basis.py --out runs/v4_cached --generate-candidates
-```
+The [identity note](Catalogs/generated_identities.pdf) gives generic formulas for the momentum and Schouten identities and all 68 generated symmetric projections. Its [index](Catalogs/generated_identity_index.json) maps generated parent IDs to families and particle labels. Each native catalog records the SHA-256 digest of its Python source. The [construction checks](Catalogs/fixed_slots_replay.json) distinguish the minimal contractions of the final set from examinations made during construction.
 
-Use a new output directory. This enumerates candidates from scratch, checks the enumerated set against the archive, reduces all 39,945 candidates with supplied prepared contextual replacements, collects the output tensor monomials, and compares every result exactly with the historical reduction. Expected new counts at derivative degrees 0, 2, 4 are 4, 56, 141 (cumulative 4, 60, 201). Omit `--generate-candidates` to read the saved candidates and time reduction separately. No parent construction or new contextual preparation occurs in this cached run. This command reproduces the basis by reducing candidates; it does not simply return the stored answers.
+### Verify the supplied catalogs
 
-### Candidate generation
+~~~sh
+wolframscript -file Mathematica/VerifyCatalogs.wls
+wolframscript -file Mathematica/VerifyExamples.wls
+wolframscript -file Mathematica/VerifyColdExamples.wls
+wolframscript -file Mathematica/TestTraceConvention.wls
+~~~
 
-`basis/v4_candidates.py` enumerates canonical products of open spinor chains and closed traces. Each of the four distinguishable massive vector legs has exactly two free spinors, giving external profile (2,2,2,2) and four open chains. Both chiralities are included. Canonical unit ordering avoids duplicate permutations of the factors. The recursion rejects profiles exceeding two free spinors per leg and branches with insufficient remaining bracket degree to supply the missing free pairs.
+The first command checks file digests, parent IDs, all 474 coefficient rows, the 68 ordered projections, two additional contractions and a reduction at each multiplicity. Append `--all` to test every generated leading monomial individually. This can take considerably longer. The next two commands test the actual notebook cells and the independent native preparation of A1 through A3. The last command checks the public trace convention.
 
-The bracket-degree bound is eight. Four open chains require at least four brackets; therefore an individual open chain has degree at most five and a closed trace at most four. With dimensionless vector polarizations, the derivative degree is bracket degree minus the number of legs whose two free spinors have opposite chirality. Keep derivative degree at most four. Masses are symbolic coefficients, not additional candidate variables. The resulting candidate counts are 9, 1,032, and 38,904 at derivative degrees 0, 2, and 4.
+~~~sh
+python Python/check_generated_identities.py
+python Python/source/check_fixed_slots.py Catalogs/n3_d6.json
+python Python/source/check_fixed_slots.py Catalogs/n4_d8.json
+python Python/source/check_fixed_slots.py Catalogs/n5_d10.json
+python Python/source/check_fixed_slots.py Catalogs/n6_indexed.json
+python Python/check_signs.py
+~~~
 
-### Supplied data and checks
+The constructor collects terms with identical external slot assignments before selecting the highest layer. It retains free epsilon terms for subsequent contractions. The four-point test contracts a free epsilon with an additional square bracket. The five-point test reconstructs parent 134 from parent 123 and two Schouten identities. These checks cover the recorded identities. Uniqueness in each tested physical sector follows from spanning and the independent rank tests.
 
-`basis/data.json.gz` contains the historical candidate list, all exact reduced numerators and denominators, the selected prepared contextual identities with their sources, and the recorded irreducible monomials. During reduction, only the contextual replacement index and recorded terminal-context coverage are consulted; archived answers are used afterward for validation. A context absent from both is an error. The cache covers this finite workload and does not certify arbitrary four-vector inputs.
+### Construct a rule catalog
 
-The output directory contains `report.json` (separate loading, enumeration, reduction and exact-comparison times), `reductions.json.gz` (all newly computed answers, in candidate order), and `basis.json`. `basis/BASIS.md` lists the explicit basis. The supplied `physical_validation_certificate.json` and `independence.json` record the prior independent physical checks and full-rank finite-field minor; this command checks exact agreement with those validated outputs rather than rerunning the physical rank certification.
+To construct a catalog by examining minimal common contractions, choose a fresh output directory under this supplement. Set `--particles` to the desired multiplicity. With `--unbounded`, `--degree` initializes the order tables without limiting the degree of the search.
 
-The historical parent-based run took 4,959.486 seconds, including 4,032.144 seconds of contextual preparation and 325.710 seconds of proof storage. Its separate full preparation-proof replay took 9,813.875 seconds. The cached workflow avoids those preparation and proof-generation costs. The 3.7 GB historical preparation-proof database is not included here; the full input/output reductions and applied contextual identities are included in compressed form.
+~~~sh
+python Python/catalog_constructor.py --particles 6 --degree 6 --unbounded --seconds 0 --out runs/n6
+~~~
 
-### Recorded cached run (23 November 2026)
+The constructor writes `catalog.json` in the output directory. If the supplement includes a catalog for this multiplicity, the verification step compares the two sets of original and generated rules.
 
-| Stage | Seconds |
-|---|---:|
-| Read/decode supplied data and build replacement index | 30.543 |
-| Fresh candidate enumeration and set comparison | 12.878 |
-| Reduce all 39,945 candidates with cached replacements | **18.524** |
-| Exact comparison of every result with the archive | 14.201 |
-| Total of these stages | **76.145** |
+The [construction log](Catalogs/table_I_unbounded.json) preserves the timings of the three- through five-point runs on 13 December 2026 and the six-point run on 14 December 2026. The [constructor](Python/catalog_constructor.py) starts from momentum conservation and the Schouten identities. Catalog construction is timed separately from the single-amplitude benchmark below. Other computations ran concurrently with the six-point search. The [six-point constructor](Catalogs/n6_construction_result.json) examined 44,320 minimal common contractions and retained 39 generated rules. Construction took 4,464.01 s with a peak resident memory of 5.70 GiB. The [separate verification](Catalogs/n6_verification_result.json) took 46.27 s to replay 41 insertions and check all 39 final presentations for interreduction.
 
-All comparisons passed; no new preparation was performed. The reduction-stage time is about 268 times shorter than the historical 4,959.486-second run, but this compares different workloads: the historical run generated preparations and stored proofs, while this run reuses them. Output-file serialization is outside these timings. The compressed supplied data occupies 16,085,933 bytes; peak process memory was not instrumented. Detailed results and the data fingerprint are in `Python/basis/cached_run/report.json`.
+The three-, four- and five-point files use bounds of 6, 8 and 10. A minimal common contraction of rules of degrees \(d_1,d_2\) has at most \(d_1+d_2\) brackets. These bounds include every such pair in the respective catalogs. The number 12 in the six-point file sets the order-table size for loading.
 
-### Reading a column of the four-vector reduction map
+~~~sh
+python Python/source/run_prepared_overlaps.py --open-indices --particles 3 --degree 6 --overlap-degree 6 --out runs/n3
+python Python/source/run_prepared_overlaps.py --open-indices --particles 4 --degree 8 --overlap-degree 8 --out runs/n4
+python Python/source/run_prepared_overlaps.py --open-indices --particles 5 --degree 10 --overlap-degree 10 --out runs/n5
+python Python/source/check_protected_overlap_preparation.py runs/n3 Catalogs/n3_d6.json
+~~~
 
-Use one-based indices for the candidates in the `monomials` list of `Python/basis/data.json.gz` and the basis elements in `Python/basis/cached_run/basis.json`. For candidate \(M_{77}\), the only basis elements in its reduction are \(B_8\) and \(B_{53}\). With free little-group indices symmetrized on each leg, they are
+To resume the last construction, use `python Python/source/run_prepared_overlaps.py --open-indices --out runs/n5 --resume`. Each run writes restart files and `catalog.json`. To re-export the supplied Python catalogs to Mathematica, run the following commands in a working copy. They replace the native JSON files and the two example tables together.
 
-$$
-\begin{aligned}
-M_{77} &= [\mathbf{1}\,\mathbf{2}][\mathbf{3}\,\mathbf{4}]^2
-             \langle\mathbf{1}|p_4|\mathbf{2}],\\
-B_8 &= [\mathbf{1}\,\mathbf{2}]\langle\mathbf{1}\,\mathbf{4}\rangle
-          [\mathbf{2}\,\mathbf{3}][\mathbf{3}\,\mathbf{4}],\\
-B_{53} &= [\mathbf{1}\,\mathbf{2}][\mathbf{2}\,\mathbf{4}]
-             [\mathbf{3}\,\mathbf{4}]\langle\mathbf{1}|p_4|\mathbf{3}].
-\end{aligned}
-$$
+~~~sh
+python Python/source/export_native.py
+python Python/source/prepare_examples.py
+~~~
 
-Entry 77 in `Python/basis/cached_run/reductions.json.gz` gives \(M_{77}=m_4 B_8+B_{53}\). Thus an input \(gM_{77}+hB_8\) has coordinates \(b_8=m_4g+h\) and \(b_{53}=g\), with all other coordinates zero. Conversely, the two-term expression \(m_4 B_8+B_{53}\) has exactly the stored column of \(M_{77}\), so the same entry identifies a one-monomial representative.
+## Four-vector basis and Tables II and III
+
+Eliminating explicit insertions of \(p_1\) leaves 13,107 candidates through four derivatives. The [enumeration note](FourVector/optimized/README.md) explains why they span the same space as the full 39,945. Both enumerations give the same 201 [basis elements](FourVector/basis.json) and the same [p-basis](FourVector/p_basis.json). The first 13,107 records of the [optimized map](FourVector/optimized/coordinates.jsonl.gz) give the columns of the reduction matrix \(c_{i\alpha}\). Record 1,270 is [A1](examples/A1.json), the four-derivative example used for the sampling comparison. The remaining 1,125 records cover permutation images and their dependencies. The [full map](FourVector/reductions.jsonl.gz) allows an [exact comparison](FourVector/optimized/cross_check.json).
+
+~~~sh
+python Python/check_candidate_maps.py
+python Python/four_vector_candidates.py --out runs/optimized
+python Python/four_vector_candidates.py --full --out runs/full
+python Python/source/four_vector_p_basis.py --out runs/p_basis.json
+python Python/check_young.py
+python Python/hilbert_s4.py
+python Python/check_derivative_order.py --steps
+~~~
+
+Use fresh output directories for the two enumerations. The p-basis script starts from the supplied full map. It constructs the 24 permutation matrices, checks the group law and the adjacent exchanges, and verifies rank 201 at equal masses. A coordinate pair `[i,c]` represents \(c\mathcal{B}_i\) with one-based indexing in `basis.json`. At equal mass, the fully symmetric sector gains 1, 4 and 9 amplitudes at zero, two and four derivatives. The [Hilbert series](FourVector/HILBERT_SERIES.md) independently checks all 15 multiplicities. The [mass grading](FourVector/MASS_GRADING.md) explains the derivative bound.
+
+To generate the complete map from scratch and project it in a separate process, run
+
+~~~sh
+python Python/source/benchmark_minimal_v4_basis.py --catalog Catalogs/n4_d8.json --generate-candidates --out runs/v4
+python Python/source/four_vector_p_basis.py --directory runs/v4 --out runs/p_basis_from_scratch.json
+~~~
+
+### Adjoint operators in Table III
+
+**Counting.** Table II gives cumulative multiplicities for \(D=0,\ D\le2,\ D\le4\), with dimensions \(4,60,201\). The [p-basis file](FourVector/p_basis.json) stores the increments under `multiplicities_by_new_derivative_order`. Subtracting consecutive rows of Table II gives the increments at two and four derivatives. Each pair of kinematic and internal multiplets of the same Young shape gives one invariant under simultaneous permutations. In the column order of Table II the internal multiplicities for \(SU(2)\), \(SU(3)\) and \(SU(N)\) with \(N\ge4\) are \((1,0,1,0,0)\), \((1,0,2,1,0)\) and \((2,0,2,1,0)\), respectively. Their dot products with the kinematic increments give Table III. At \(D=4\) and \(N\ge4\), for example, \((9,14,19,15,7)\cdot(2,0,2,1,0)=71\).
+
+**Construction.** Use the first vector of each entry in `multiplets` with a shape in the table below. Its coordinates refer to the [kinematic basis](FourVector/basis.json) at unit mass. Apply the same row-filled Young symmetrizer to each indicated internal seed, using the conventions of Eqs. (E4) and (E7). Sum the product over all 24 simultaneous permutations and divide by 24. Each choice of kinematic copy and seed gives one operator amplitude. Overall nonzero factors can be dropped.
+
+| Shape | \(SU(2)\) | \(SU(3)\) | \(SU(N)\), \(N\ge4\) |
+|---|---|---|---|
+| \([4]\) | \(\Delta_{12\vert34}\) | \(\Delta_{12\vert34}\) | \(\Delta_{12\vert34}, D_{12\vert34}\) |
+| \([2,2]\) | \(\Delta_{12\vert34}\) | \(\Delta_{12\vert34}, D_{12\vert34}\) | \(\Delta_{12\vert34}, D_{12\vert34}\) |
+| \([2,1,1]\) | None | \(X_{34\vert12}\) | \(X_{34\vert12}\) |
+
+[The verification script](Python/check_bose.py) reconstructs the kinematic action from the reduction map, compares every stored p-basis vector, and checks Table II. It evaluates internal tensors on traceless matrices for \(N=2,3,4\). It omits common normalization factors and checks that each Bose sum is invariant under the three adjacent exchanges. The joint column ranks modulo 1,000,003 are \(42,90,104\), respectively, equal to the sums of the corresponding rows of Table III. See the [recorded output](FourVector/bose_check.txt). Run the check from the supplement root.
+
+~~~sh
+python Python/check_bose.py
+~~~
+
+## Rank checks and benchmarks
+
+The [on-shell certificate](FourVector/physical_validation_certificate.json) gives a nonzero minor with determinant 566,269 modulo 1,000,003 at generic masses. The [replay](FourVector/fixed_slots_replay.json) records both enumerations and the independent generic- and equal-mass checks. The [finite-sector certificates](Catalogs/finite_checks) cover bracket degree six at three points and four at four points. At five and six points we checked all distinct label assignments for eight spin combinations, with bracket degree bounds of four or five. The [algorithm guide](ALGORITHM.md) lists the combinations and explains the spanning and rank tests for all 1,021 labeled assignments. These tests are performed once per sector, independently of individual reductions.
+
+| Legs | Labeled assignments | Inputs | Terminal columns | Sum of ranks | Generated rules used |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 171 | 81,236 | 21,622 | 21,622 | 20 |
+| 6 | 501 | 400,391 | 120,980 | 120,980 | 39 |
+
+The totals sum separate tests for each labeled assignment. The [five-point records](Catalogs/finite_checks/n5_sectors.json) and [six-point records](Catalogs/finite_checks/n6_sectors.json) contain the terminal lists by index, the on-shell witnesses and the selected rule counts.
+
+~~~sh
+python Python/source/certify_three_point_window.py Catalogs/n3_d6.json n3_check.json --degree 6
+python Python/source/check_four_point_terminal_rank.py --catalog Catalogs/n4_d8.json --degree 4 --audit-against Catalogs/finite_checks/n4_d4_rank.json --out n4_check.json
+python Python/check_higher_point.py --n 5
+python Python/check_higher_point.py --n 6
+~~~
+
+For A1 the sampling calculation uses the existing 201-element basis. Symbolic reduction uses only the four-point rules and the input. The comparison labels the output terms by basis index afterwards. All 15 nonzero coefficients agree as polynomials in four independent masses. See the [interpolation and validation procedure](FourVector/MASS_GRADING.md) and the [five measurements](examples/generic_mass_sampling.json).
+
+~~~sh
+python Python/source/compare_generic_mass_sampling.py --out generic_mass_sampling.json
+python Python/source/time_examples.py --case A1
+~~~
+
+The timing comparison for the A1 check in the End Matter uses the [five runs](examples/generic_mass_sampling.json) of the first command. The median was 84.39 ms for symbolic reduction, including catalog loading and conversion of the result to basis labels with step recording off. The sampling code reads the existing basis before timing. Its median was 452.91 ms, including 449.63 ms for setup. Setup determines the allowed mass powers and prepares the matrices for one 201-dimensional solve and three six-dimensional solves. The driver checks all reconstructed coefficients against the symbolic result and tests the expansion at two additional mass assignments outside both timings. The [separate timing record](examples/timings.json) from the second command covers loading, first query, repeat query and validation separately.
+
+For the [four-vector calculation](FourVector/optimized/README.md), the [measurement record](FourVector/optimized/comparison.json) gives three optimized runs and a separate check of all 39,945 inputs. Median times for the 13,107 inputs were 1.88 s for enumeration, 0.040 s for initialization, 58.53 s for lookup and 1.61 s for substitution. The median of 66.89 s through projection also includes the additional permutation images, group law and rank checks. The [independence check](FourVector/independence.json), candidate maps, reduction benchmarks and example timings use the distributed catalogs. The [construction log](Catalogs/table_I_unbounded.json) retains the archive digests of the original runs.

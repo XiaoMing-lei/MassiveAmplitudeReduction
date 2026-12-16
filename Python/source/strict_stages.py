@@ -35,6 +35,15 @@ def graph_prefix(graph):
 
 
 def leading_patterns(parent, unique_momentum_lm=True):
+    record = parent.get('indexed_primitive') or {}
+    if record.get('fixed_slots') and 'named_heads' in record:
+        # The same component may have lost a higher term during projection.
+        # Use only the layer collected on the labelled open tensor.
+        indices = {m:i for i,m in enumerate(sorted(parent['row'], key=b.mkey, reverse=True))}
+        for m,_ in record['named_heads']:
+            mon = bp.freeze(m)
+            yield indices[mon], b.graph(mon)
+        return
     patterns=list(bp.parent_patterns(parent,unique_momentum_lm))
     if not patterns:
         return
@@ -46,8 +55,18 @@ def leading_patterns(parent, unique_momentum_lm=True):
 
 
 def load_strict(data,archive_path=None):
-    from optimized_bprime import load_frozen
+    if data['summary']['particles'] > 4:
+        # Use the same mass exponents as the five-point construction.
+        import n_point_mass_arithmetic
+        n_point_mass_arithmetic.install()
     old.configure(data['summary']['particles'],2*data['summary']['degree'])
+    return load_configured(data,archive_path)
+
+
+def load_configured(data,archive_path=None):
+    """Load into an already configured arithmetic/order context without resetting its pure caches."""
+    from optimized_bprime import load_frozen
+    assert bp.N == data['summary']['particles'] and b.ORDER_BOUND == 2*data['summary']['degree']
     engine=load_frozen(data)
     engine.__class__=StrictReducer
     engine.factor_contexts_seen=set()
@@ -65,7 +84,36 @@ def load_strict(data,archive_path=None):
         engine.cache=defaultdict(list,saved['context_cache'])
         engine.cache_encodings=defaultdict(set,
             {h:{p.encode(row) for row,source in rows} for h,rows in engine.cache.items()})
+    if 'interreduction_applications' in data or data['summary'].get('revision') == 'archived_minimal_pairs_open_components_v1':
+        load_interreduction_applications(engine, data)
     return engine
+
+
+def load_interreduction_applications(engine, data):
+    """Recover only direct contractions verified against an active parent."""
+    import direct_tensor_overlaps as direct
+    from itertools import chain
+    updates = (step for event in data.get('journal', ()) if event['event'] == 'update'
+               for step in event['reduction_steps'])
+    records = chain(data.get('interreduction_applications', ()), updates)
+    for step in records:
+        source = step['source']
+        if not source.get('direct_embedding') or source.get('preparation_steps'):
+            continue
+        pid = source['parent']
+        if not 0 <= pid < len(engine.parents):
+            continue
+        parent = engine.parents[pid]
+        if not parent['active'] or parent['revision'] != source.get('parent_revision'):
+            continue
+        head = bp.freeze(step['input'])
+        row = bp.read_row(step['identity'])
+        encoded = p.encode(row)
+        if encoded in engine.cache_encodings[head]:
+            continue
+        if head == max(row, key=b.mkey) and direct.verifies_saved_application(parent, source, row):
+            engine.cache[head].append((row, source))
+            engine.cache_encodings[head].add(encoded)
 
 
 class StageCoverageGap(RuntimeError):
@@ -84,7 +132,19 @@ class StrictReducer(old.V32Reducer):
         self.factor_contexts_seen=set()
 
     def parent_patterns(self,parent):
-        return leading_patterns(parent,self.unique_momentum_lm)
+        for index, graph in leading_patterns(parent, self.unique_momentum_lm):
+            if (parent.get('indexed_primitive') or {}).get('fixed_slots'):
+                # A negative occurrence names the stored indexed embedding.
+                # Do not also schedule a polarized copy of this rule.
+                yield -1-index, graph
+                continue
+            yield index, graph
+            if parent.get('indexed_primitive'):
+                occupied = {v for pair in graph[2] for v in pair}
+                legs = [leg for v, leg in enumerate(graph[0]) if v not in occupied]
+                if len(legs) != len(set(legs)):
+                    # Same potential LM, with the ordered external-slot assignment.
+                    yield -1-index, graph
 
     def original_candidates(self,mon,only_m=False):
         for row,rest,source in super().original_candidates(mon,only_m):

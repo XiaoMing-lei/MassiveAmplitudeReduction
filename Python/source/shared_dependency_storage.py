@@ -7,6 +7,8 @@ The loader also shares equal immutable Keys without changing hashes or values.
 import gc
 import gzip
 import pickle
+from collections import OrderedDict
+from efficient_b2_restart import BoundedCache
 import compressed_polynomial_keys as keys
 import construct_route_pool as construction
 
@@ -15,14 +17,19 @@ def process_task_with_shared_key(self, item):
     # Same base reduction and dependency traversal as RoutePoolConstruction.
     super(construction.RoutePoolConstruction, self).process_task(item)
     task = self.tasks[item[2]]
-    dependencies = set()
-    for name in ('left_source', 'right_source'):
-        dependencies.update(self.source_parents(task['proof'][name]))
-    for step in task['steps']:
-        dependencies.update(self.source_parents(step['source']))
     key = keys.pack(item[2])
-    for pid in dependencies:
+    for pid in self.task_dependencies(task):
         self.checks_by_parent[pid].add(key)
+
+
+class _CheckpointCache(BoundedCache):
+    # Legacy dict-subclass pickles populate entries before restoring attributes.
+    def __new__(cls):
+        cache = super().__new__(cls)
+        cache.capacity = float('inf')
+        cache.recency = OrderedDict()
+        cache.evictions = 0
+        return cache
 
 
 class SharedKeyUnpickler(pickle.Unpickler):
@@ -39,6 +46,8 @@ class SharedKeyUnpickler(pickle.Unpickler):
         return result
 
     def find_class(self, module, name):
+        if (module, name) == ('efficient_b2_restart', 'BoundedCache'):
+            return _CheckpointCache
         if module == 'compressed_polynomial_keys' and name == 'restore_key':
             return self.restore_key
         return super().find_class(module, name)

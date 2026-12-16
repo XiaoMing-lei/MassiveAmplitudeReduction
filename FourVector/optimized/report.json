@@ -1,0 +1,37 @@
+{
+  "full": false,
+  "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922",
+  "candidates": 13107,
+  "by_order": {
+    "4": 12462,
+    "2": 636,
+    "0": 9
+  },
+  "basis": 201,
+  "basis_by_order": {
+    "4": 141,
+    "2": 56,
+    "0": 4
+  },
+  "enumeration_s": 1.876660299996729,
+  "initialization_s": 0.03649959999893326,
+  "lookup_s": 58.530279400001746,
+  "substitution_s": 1.6080409999995027,
+  "candidate_reduction_s": 60.13832040000125,
+  "candidate_wall_s": 63.530585799999244,
+  "distinct_images": 1743,
+  "missing_images": 645,
+  "extra_with_dependencies": 1125,
+  "image_reload_s": 0.16928720000578323,
+  "extra_reduction_s": 1.9238724000024376,
+  "image_preparation_s": 2.158010800005286,
+  "projection_with_group_and_rank_checks_s": 1.1942781999969156,
+  "through_projection_s": 66.89197540000168,
+  "equal_mass_rank": 201,
+  "peak_rss_bytes": null,
+  "sqlite_bytes": 3383296,
+  "verified_columns": 14232,
+  "validation_s": 15.64316520000284,
+  "same_basis_and_p_basis": true,
+  "storage_excluding_report_bytes": 10820358
+}

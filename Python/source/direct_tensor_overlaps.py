@@ -1,8 +1,9 @@
 """Minimal tensor overlaps retaining both embeddings before normalization.
 
 No catalog matching is performed here. Original indexed identities are
-substituted at their recorded slots. Derived physical identities are attached
-by summing free-slot assignments, as required by physical symmetrization.
+substituted at their recorded slots. Ordered generated identities are also
+substituted before projection whenever the contraction distinguishes their
+slots. A symmetric coefficient identity uses the polarized substitution.
 """
 from collections import defaultdict
 from itertools import permutations, product
@@ -45,6 +46,27 @@ def unions_with_maps(left,right):
             choices.pop();used.remove(j);del mapping[x];del mapping[y]
         choices.append(None);yield from visit(k+1,shared);choices.pop()
     yield from visit(0,0)
+
+
+def maximally_shared_unions(left, right):
+    left_count = len(left[1])
+    unions = []
+    for union in unions_with_maps(left, right):
+        # A right bracket maps either to an original left copy or to a fresh
+        # copy. Keep copy indices, including for repeated bracket labels.
+        right_edges = union[3][0]
+        identifications = frozenset((j, i) for j, i in enumerate(right_edges) if i < left_count)
+        unions.append((identifications, union))
+
+    maximal = []
+    for pairs in sorted({pairs for pairs, _ in unions}, key=len, reverse=True):
+        if not any(pairs < other for other in maximal):
+            maximal.append(pairs)
+    keep = set(maximal)
+    # Preserve the existing constructor's order on all surviving unions.
+    for pairs, union in unions:
+        if pairs in keep:
+            yield union
 
 
 def marked_key(graph,mapping=None):
@@ -102,18 +124,24 @@ def overlap_frames(left,right):
             yield whole,shared,a,z,extra,key
 
 
-def attach_original(parent,pattern,graph,selected,mapping):
+def original_terms(parent,pattern,graph,selected,mapping):
+    """Substitute each original summand before projecting the free output slots."""
     ll,bb,ee=graph
     internal={frozenset((mapping[a],mapping[z])) for a,z in pattern[2]}
     context_eps=tuple(e for e in ee if frozenset(e) not in internal)
     rest=tuple(edge for i,edge in enumerate(bb) if i not in selected)
-    result={}
     for sign,tl,tb,te in parent['raw']:
         labels=list(ll)
         for i,v in mapping.items():labels[v]=tl[i]
         brackets=rest+tuple((mapping[a],mapping[z],c) for a,z,c in tb)
         eps=context_eps+tuple((mapping[a],mapping[z]) for a,z in te)
-        for mon,co in b.normalize_graph(tuple(labels),brackets,eps).items():
+        yield sign, (tuple(labels), brackets, eps)
+
+
+def attach_original(parent,pattern,graph,selected,mapping):
+    result={}
+    for sign,term in original_terms(parent,pattern,graph,selected,mapping):
+        for mon,co in b.normalize_graph(*term).items():
             b.add_term(result,mon,{e:sign*v for e,v in co.items()})
     return result
 
@@ -145,9 +173,31 @@ def attach_physical(row,pattern,graph,selected,mapping):
     return result
 
 
-def attach(parent,pattern,graph,selected,mapping):
+def attach(parent,pattern,graph,selected,mapping, *, ordered=False):
+    if (parent.get('indexed_primitive') or {}).get('fixed_slots') or (
+            ordered and parent.get('indexed_primitive')):
+        from indexed_derivation import indexed_image, symmetric_row
+        indexed = indexed_image(parent, pattern, graph, selected, mapping)
+        if indexed is not None:
+            return b.primitive(symmetric_row(indexed))[0]
     row=(attach_original(parent,pattern,graph,selected,mapping) if parent['raw'] is not None
          else attach_physical(parent['row'],pattern,graph,selected,mapping))
     # Remove coefficient content only. The pool key retains the entire common
     # tensor monomial; disconnected factors are removed later from S's.
     return b.primitive(row)[0]
+
+
+def verifies_saved_application(parent, source, row):
+    witness = attach(parent, bp.freeze(source['pattern']), bp.freeze(source['common_graph']),
+                     tuple(source['selected_edges']), dict(source['port_map']),
+                     ordered=source.get('pattern_term', 0) < 0)
+    if witness == row:
+        return True
+    factor = bp.freeze(source.get('removed_product', ()))
+    if not factor or not witness:
+        return False
+    primitive, removed, scale = p.primitive(witness)
+    recorded = source.get('coefficient_scale_removed')
+    if isinstance(recorded, list):
+        recorded = {tuple(exp): c for exp, c in recorded}
+    return removed == factor and scale == recorded and primitive == row

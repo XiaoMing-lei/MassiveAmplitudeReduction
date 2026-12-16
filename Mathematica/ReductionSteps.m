@@ -1,8 +1,10 @@
-(* Executed inside Private. A prepared replacement's proof is lifted back
-   into the input amplitude; preparation itself is never shown as a timeline. *)
+(* Executed inside Private. A contextually prepared identity is displayed as
+   one amplitude step; its preparation proof remains in the action record. *)
 $traceBundledProofs=.;$nativeDerivationProofs=<||>;
 nativeMergeRows[rows__Association] := Fold[rowAdd[#1,#2[[1]],#2[[2]]]&,<||>,Flatten[Values /@ {rows},1]];
 nativeSelectedProof[action_,mon_] := Module[{id,record,raw,proof,key,tail},
+ If[TrueQ[Lookup[Lookup[action,"Source",<||>],"python_prepared_application",False]],Return[{action["Identity"],{}}]];
+ If[TrueQ[Lookup[action,"ShowPreparedAsOneStep",False]],Return[{action["Identity"],{}}]];
  If[KeyExistsQ[action,"OriginalIdentity"],
    raw=action["OriginalIdentity"];
    If[KeyExistsQ[action,"PreparationProof"],Return[{raw,action["PreparationProof"]}]];
@@ -30,21 +32,23 @@ traceApply[row_,mon_,co_,identity_] := Module[{result=row,key=monKey[mon],head},
 ];
 traceUsedParentIDs[source_Association] := DeleteDuplicates[Join[
  If[IntegerQ[Lookup[source,"parent",None]],{source["parent"]},{}],
- Flatten[traceUsedParentIDs[Lookup[#,"source",<||>]]& /@ Lookup[source,"momentum_steps",{}]]]];
+ Flatten[traceUsedParentIDs[Lookup[#,"source",<||>]]& /@ Lookup[source,"momentum_steps",{}]],
+ Flatten[traceUsedParentIDs[Lookup[#,"Source",<||>]]& /@ Lookup[source,"preparation_steps",{}]]]];
 traceParentMetadata[source_] := Module[{id=Lookup[source,"parent",Missing["Unavailable"]],ids},
  ids=traceUsedParentIDs[source];
  <|"ParentCatalogID"->id,"ParentRuleSerial"->Lookup[$parentSerialByID,id,Missing["Unavailable"]],
    "UsedParentCatalogIDs"->ids,"UsedParentRuleSerials"->Lookup[$parentSerialByID,ids,Missing["Unavailable"]],
-   "CombinedApplication"->(TrueQ[Lookup[source,"momentum_reduced",False]] || Length[Lookup[source,"momentum_steps",{}]]>0)|>
+   "CombinedApplication"->(TrueQ[Lookup[source,"momentum_reduced",False]] ||
+     Length[Lookup[source,"momentum_steps",{}]]>0 || Length[Lookup[source,"preparation_steps",{}]]>0)|>
 ];
 traceParentName[id_] := Module[{family=Lookup[$parentFamilyByID,id,"unknown"],labels=Lookup[$parentLabelsByID,id,{}],notation,number},
- number="parent rule #"<>ToString[Lookup[$parentSerialByID,id,"?"]];
+ number="catalog rule #"<>ToString[Lookup[$parentSerialByID,id,"?"]];
  notation=Switch[family,
    "M",DisplayForm[SubscriptBox[StyleBox["M",FontFamily->"Arial",FontSlant->"Plain"],RowBox[ToString /@ labels]]],
    "S",DisplayForm[SubsuperscriptBox[StyleBox["S",FontFamily->"Arial",FontSlant->"Plain"],
        RowBox[ToString /@ Rest[labels]],If[First[labels]==1,"a","s"]]],
-   _,"Generated parent"];
- Row[{notation,"  —  ",number}]
+   _,"Generated rule"];
+ Row[{notation,"  |  ",number}]
 ];
 traceParentLabel[event_] := Module[{source=Lookup[event,"Source",<||>],meta,labels},
  meta=traceParentMetadata[source];

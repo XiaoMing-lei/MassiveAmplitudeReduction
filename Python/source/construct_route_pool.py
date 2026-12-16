@@ -20,6 +20,7 @@ b,bp,p,base=old.b,old.bp,old.p,old.base
 
 
 class RoutePoolConstruction(old.DegreeQueueConstruction):
+    cache_registered_routes=True
     def __init__(self,n,degree,out,seconds=0):
         super().__init__(n,degree,out,seconds)
         self.pools={};self.routes=[];self.route_edges=[]
@@ -48,7 +49,9 @@ class RoutePoolConstruction(old.DegreeQueueConstruction):
         if task['status']=='blocked':
             head=task['blocked_head'];self.blocked[head].discard(key)
             if not self.blocked[head]:self.blocked.pop(head)
-        task['current_row']=dict(task['proof']['primitive_S_polynomial'])
+        proof = task['proof']
+        task['current_row'] = dict(proof['primitive_contraction'] if 'primitive_contraction' in proof
+                                   else proof['primitive_S_polynomial'])
         task['steps']=[];task['denominator']=b.ONE
         self.enqueue_task(key,task)
         self.stats['dependent_S_polynomials_reopened']+=1
@@ -75,11 +78,18 @@ class RoutePoolConstruction(old.DegreeQueueConstruction):
 
     def process_task(self,item):
         super().process_task(item)
-        task=self.tasks[item[2]]
+        for pid in self.task_dependencies(self.tasks[item[2]]):
+            self.checks_by_parent[pid].add(item[2])
+
+    def task_dependencies(self, task):
         dependencies=set()
-        for name in ('left_source','right_source'):dependencies.update(self.source_parents(task['proof'][name]))
+        proof = task['proof']
+        if 'primitive_contraction' in proof:
+            dependencies.add(proof['parent'])
+        else:
+            for name in ('left_source','right_source'):dependencies.update(self.source_parents(proof[name]))
         for step in task['steps']:dependencies.update(self.source_parents(step['source']))
-        for pid in dependencies:self.checks_by_parent[pid].add(item[2])
+        return dependencies
 
     def register_route(self,head,row,source,origin):
         if not row or max(row,key=b.mkey)!=head:
@@ -104,6 +114,7 @@ class RoutePoolConstruction(old.DegreeQueueConstruction):
                 return tuple(sorted((b.mkey(m) for m in self.routes[index]['identity'] if m!=head),reverse=True))
             if tail_key(rid)<tail_key(reference):
                 pool['reference']=rid;self.stats['reference_changes']+=1
+        if not self.cache_registered_routes:return rid
         primitive,factor,scale=p.primitive(row);h=max(primitive,key=b.mkey);key=p.encode(primitive)
         if key not in self.engine.cache_encodings[h]:
             saved_source={**source,'route_pool_record':rid,'removed_product':factor,
@@ -146,7 +157,7 @@ class RoutePoolConstruction(old.DegreeQueueConstruction):
         key=(pid,parent['revision'],ti,context_key)
         if key in self.direct_cache:
             self.stats['direct_embedding_cache_hits']+=1;return self.direct_cache[key]
-        tick=perf_counter();row=direct.attach(parent,pattern,graph,selected,mapping)
+        tick=perf_counter();row=direct.attach(parent,pattern,graph,selected,mapping,ordered=ti < 0)
         self.timings['direct_identity_preparation_seconds']+=perf_counter()-tick
         self.stats['direct_identity_preparations']+=1
         source={'parent':pid,'parent_revision':parent['revision'],

@@ -1,0 +1,17 @@
+Permutation (34), D=2 columns with D=0 terms: 14 of 56
+Equal mass ranks: [81, 137, 189, 193, 197, 201]
+Kinematic increments: {0: [1, 0, 1, 0, 1], 2: [4, 6, 8, 5, 3], 4: [9, 14, 19, 15, 7]}
+Table II, cumulative: [[1, 0, 1, 0, 1], [5, 6, 9, 5, 4], [14, 20, 28, 20, 11]]
+Bose sums in basis coordinates, prime 1000003
+SU 2 (4,) seeds ['Delta12|34']
+SU 2 (2, 2) seeds ['Delta12|34']
+SU 2 (2, 1, 1) seeds []
+SU 2 D=0,2,4 [2, 12, 28] joint rank 42
+SU 3 (4,) seeds ['Delta12|34']
+SU 3 (2, 2) seeds ['Delta12|34', 'D12|34']
+SU 3 (2, 1, 1) seeds ['X34|12']
+SU 3 D=0,2,4 [3, 25, 62] joint rank 90
+SU 4 (4,) seeds ['Delta12|34', 'D12|34']
+SU 4 (2, 2) seeds ['Delta12|34', 'D12|34']
+SU 4 (2, 1, 1) seeds ['X34|12']
+SU 4 D=0,2,4 [4, 29, 71] joint rank 104

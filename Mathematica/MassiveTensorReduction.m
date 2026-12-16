@@ -1,6 +1,6 @@
-(* Native Wolfram Language application of frozen v3.2 contextual replacements.
-   Offline context preparation is separate. No Python is called by this package.
-   See USAGE.txt for scope, conventions and reproducible preparation. *)
+(* Wolfram Language application of the distributed parent catalogs.
+   Contextual identities can be prepared from the parents in this package,
+   or loaded from the bundled application data. No Python is called. *)
 BeginPackage["MassiveTensorReduction`"];
 Angle::usage = "Angle[i,j] is the angle bracket with physically symmetrized free little-group slots.";
 (* The short name is explicitly requested. Create only this package symbol
@@ -10,21 +10,20 @@ MassiveTensorReduction`Square::usage = "Square[i,j] is the square spinor bracket
 ab::usage = "ab[i,j] is the short form of Angle[i,j].";
 sb::usage = "sb[i,j] is the short form of this package's Square[i,j].";
 m::usage = "m[i] is the short form of Mass[i], displayed as a subscripted mass.";
-s::usage = "s[i,j] = 2 p_i.p_j in the adopted convention; it is not (p_i+p_j)^2 for massive legs.";
 AmplitudeForm::usage = "AmplitudeForm[expr] displays readable notation; more than three tensor monomials are shown as a signed-coefficient / monomial table.";
 ReductionCacheInformation::usage = "ReductionCacheInformation[] reports prepared lookup data, reference examples and runtime cache counts separately.";
 BenchmarkAmplitude::usage = "BenchmarkAmplitude[expr,repeats] measures one first measured query and repeated queries with trace disabled. FirstQuerySeconds is only reported when no previous query has run after loading.";
 $ReductionQueryCount::usage = "$ReductionQueryCount counts reducer calls since default-catalog loading; it is not a result cache.";
 MassiveTensorReduction`SquareBracket::usage = "SquareBracket[i,j] is the square bracket with physically symmetrized free little-group slots. This is distinct from System`Square.";
 SpinorChain::usage = "SpinorChain[{i,k,...,j},start] infers alternating contractions; start=1 for angle, 0 for square. Explicit color lists remain supported.";
-TensorTrace::usage = "TensorTrace[labels,start] infers alternating contractions around an even-length trace; start=1 for angle, 0 for square. Display uses tr_a or tr_s. The existing signed convention is unchanged: TensorTrace[{i,j},0]=-2 p_i.p_j. Explicit color lists remain supported.";
-ScalarProduct::usage = "ScalarProduct[i,j] denotes s_ij=2 p_i.p_j, with all momenta outgoing.";
+TensorTrace::usage = "TensorTrace[{i,j,...}] is the ordinary two-spinor trace, with alternating brackets starting with angle; TensorTrace[{i,j}]=2 p_i.p_j. Cyclically rotate the labels to write the same closed trace starting with square.";
+ScalarProduct::usage = "ScalarProduct[i,j] is a compatibility alias for TensorTrace[{i,j}]=2 p_i.p_j, with all momenta outgoing.";
 Mass::usage = "Mass[i] denotes the generic mass coefficient m_i. Specialize masses after reduction and check returned nonzero conditions.";
 TensorUnit::usage = "TensorUnit[d,kind,labels,colors] is the exact contraction representation: kind 0=open chain, 1=closed trace. Prefer the public constructors.";
 PrepareTensorExpression::usage = "PrepareTensorExpression[expr] applies determinants and signed canonicalization only; no implicit repeated-trace identities.";
 LoadPreparedCatalog::usage = "LoadPreparedCatalog[file] validates and indexes an offline prepared JSON application catalog.";
 PreparedCatalog::usage = "PreparedCatalog[data] validates and indexes an imported RawJSON association.";
-ReduceAmplitude::usage = "ReduceAmplitude[expr,catalog] applies group 1 then group 2 at each descending bracket degree. Returns an association or Failure on missing coverage or a stage gap.";
+ReduceAmplitude::usage = "ReduceAmplitude[expr,catalog] applies a decreasing replacement at the largest remaining monomial. Returns an association or Failure on missing coverage or a stage gap.";
 AmplitudeReduce::usage = "AmplitudeReduce[expr] returns the reduced expression using the available prepared replacements, with tracing disabled. Coefficients are interpreted at generic masses; ReduceAmplitude provides detailed conditions and provenance.";
 $LastAmplitudeReduction::usage = "$LastAmplitudeReduction contains the last AmplitudeReduce result, elapsed seconds and actual rule-application counts, including native descendant preparation. ReductionTrace->True also records its steps.";
 ReductionSteps::usage = "ReductionSteps[] displays a Manipulate for the last traced AmplitudeReduce call. ReductionSteps[report] displays a saved $LastAmplitudeReduction report.";
@@ -37,7 +36,7 @@ RunCatalogTests::usage = "RunCatalogTests[catalog,names] compares native reducti
 ReductionTrace::usage = "ReductionTrace->True makes AmplitudeReduce record equivalent input-amplitude rewrites for ReductionSteps. The default is False; step counts are automatic.";
 MaximumReductionSteps::usage = "MaximumReductionSteps is a safety bound, not a completeness assertion.";
 $DefaultCatalog::usage = "$DefaultCatalog is the bundled application catalog, or Missing when the package was loaded with $LoadPreparedTable=False.";
-$LoadPreparedTable::usage = "$LoadPreparedTable controls package loading: True (default) loads parents and the prepared application table; False loads only parents. Set it before Get, preferably inside Block.";
+$LoadPreparedTable::usage = "$LoadPreparedTable controls package loading: True (default) loads parents and the supplied example application table; False loads parents only. Set it before Get, preferably inside Block.";
 If[!ValueQ[$LoadPreparedTable],$LoadPreparedTable=True];
 $CatalogLoadingSeconds::usage = "$CatalogLoadingSeconds records the most recent default data loading and validation time.";
 LoadDefaultCatalog::usage = "LoadDefaultCatalog[] reloads the bundled catalog relative to the package file.";
@@ -87,7 +86,9 @@ normalizeUnit[k_,ll_,cc_] := Catch[Module[{d=Length[cc],j,rev,variants={},l,col}
   TensorUnit[d,1,l,col]
 ],"UnitResult"];
 SpinorChain[ll_List,cc_List] := Catch[normalizeUnit[0,ll,cc],"TensorReduction"];
-TensorTrace[ll_List,cc_List] := Catch[normalizeUnit[1,ll,cc],"TensorReduction"];
+TensorTrace[ll_List,cc_List] := Module[{unit=Catch[normalizeUnit[1,ll,cc],"TensorReduction"]},
+  If[FailureQ[unit],unit,-unit]];
+TensorTrace[ll_List] := TensorTrace[ll,1];
 SpinorChain[ll_List,start:(0|1)] := If[Length[ll]>=2,
   SpinorChain[ll,Mod[start+Range[0,Length[ll]-2],2]],Failure["InvalidChainLength",<||>]];
 TensorTrace[ll_List,start:(0|1)] := If[Length[ll]>=2 && EvenQ[Length[ll]],
@@ -99,27 +100,29 @@ MassiveTensorReduction`Square[i_Integer,j_Integer] := SpinorChain[{i,j},{0}];
 ab[i_Integer,j_Integer] := Angle[i,j];
 sb[i_Integer,j_Integer] := MassiveTensorReduction`Square[i,j];
 m[i_Integer] := Mass[i];
-s[i_Integer,j_Integer] := ScalarProduct[i,j];
 SyntaxInformation[MassiveTensorReduction`Square] = {"ArgumentsPattern" -> {_,_}};
 SyntaxInformation[ab] = {"ArgumentsPattern" -> {_,_}};
 SyntaxInformation[sb] = {"ArgumentsPattern" -> {_,_}};
 SyntaxInformation[m] = {"ArgumentsPattern" -> {_}};
-SyntaxInformation[s] = {"ArgumentsPattern" -> {_,_}};
 SyntaxInformation[SquareBracket] = {"ArgumentsPattern" -> {_,_}};
 SyntaxInformation[Angle] = {"ArgumentsPattern" -> {_,_}};
 SyntaxInformation[SpinorChain] = {"ArgumentsPattern" -> {_,_}};
-SyntaxInformation[TensorTrace] = {"ArgumentsPattern" -> {_,_}};
-ScalarProduct[i_Integer,j_Integer] := If[i==j,2 Mass[i]^2,-TensorTrace[{i,j},{0,1}]];
+SyntaxInformation[TensorTrace] = {"ArgumentsPattern" -> {_,_.}};
+ScalarProduct[i_Integer,j_Integer] := TensorTrace[{i,j}];
 
 (* Display only: InterpretationBox retains the exact internal expression.
    InputForm remains available for deliberate inspection/debugging. *)
 labelBox[i_,form_] := MakeBoxes[i,form];
-scalarBox[i_,j_,form_] := SubscriptBox["s",RowBox[{labelBox[i,form],",",labelBox[j,form]}]];
+momentumBox[label_,bar_,form_] := SubscriptBox[
+  If[bar,OverscriptBox["p","_"],"p"],labelBox[label,form]];
+traceBox[ll_,cc_,form_] := Module[{ordered=If[First[cc]==0,ll,RotateLeft[ll]]},
+  RowBox[Join[{StyleBox["tr",FontSlant->"Plain"],"("},
+    Riffle[Table[momentumBox[ordered[[j]],EvenQ[j],form],{j,Length[ordered]}]," "],{")"}]]];
+scalarBox[i_,j_,form_] := traceBox[{i,j},{0,1},form];
 unitBoxes[{d_,kind_,ll_,cc_},form_] := Module[{left,right,momenta},
   If[kind==1,
     If[d==2,Return[RowBox[{"(","-",scalarBox[ll[[1]],ll[[2]],form],")"}]]];
-    Return[RowBox[{SubscriptBox[StyleBox["tr",FontSlant->"Plain"],If[First[cc]==1,"a","s"]],
-      "(",RowBox[Riffle[labelBox[#,form]& /@ ll,","]],")"}]]];
+    Return[RowBox[{"(","-",traceBox[ll,cc,form],")"}]]];
   left=If[First[cc]==1,"\[LeftAngleBracket]","["];
   right=If[Last[cc]==1,"\[RightAngleBracket]","]"];
   If[d==1,Return[RowBox[{left,labelBox[First[ll],form],"\[ThinSpace]",labelBox[Last[ll],form],right}]]];
@@ -131,12 +134,16 @@ Mass /: MakeBoxes[t:Mass[i_Integer],form:(StandardForm|TraditionalForm)] :=
 TensorUnit /: MakeBoxes[t:TensorUnit[d_Integer,k_Integer,ll_List,cc_List],form:(StandardForm|TraditionalForm)] :=
   With[{boxes=unitBoxes[{d,k,ll,cc},form]},InterpretationBox[boxes,t,Editable->False]];
 displayScalar /: MakeBoxes[displayScalar[i_,j_],form:(StandardForm|TraditionalForm)] := scalarBox[i,j,form];
-readableScalars[expr_] := expr /. TensorUnit[2,1,labels_List,colors_List] :> -displayScalar[labels[[1]],labels[[2]]];
+displayTrace /: MakeBoxes[displayTrace[ll_,cc_],form:(StandardForm|TraditionalForm)] := traceBox[ll,cc,form];
+readableTraces[expr_] := expr /. {
+  TensorUnit[2,1,labels_List,colors_List] :> -displayScalar[labels[[1]],labels[[2]]],
+  TensorUnit[d_Integer,1,labels_List,colors_List] /; d>2 :> -displayTrace[labels,colors]
+};
 (* Count tensor monomials, keeping mass polynomials together as coefficients.
    Convert two-leg traces before splitting, so their minus signs belong to
    the coefficient column. The enclosing interpretation preserves expr. *)
-amplitudeDisplayRows[expr_] := Module[{shown=readableScalars[expr],vars,rules},
-  vars=DeleteDuplicates[Cases[shown,_TensorUnit|_displayScalar,Infinity]];
+amplitudeDisplayRows[expr_] := Module[{shown=readableTraces[expr],vars,rules},
+  vars=DeleteDuplicates[Cases[shown,_TensorUnit|_displayScalar|_displayTrace,Infinity]];
   If[vars==={} || !PolynomialQ[shown,vars],Return[{}]];
   rules=CoefficientRules[shown,vars];
   ({Last[#],Times@@MapThread[Power,{vars,First[#]}]}& /@ rules)
@@ -149,7 +156,7 @@ signedCoefficientBoxes[c_,form_] := Module[{negative,magnitude,boxes},
   RowBox[{If[negative,"-","+"],boxes}]
 ];
 amplitudeDisplayBoxes[expr_,form_] := Module[{rows=amplitudeDisplayRows[expr],boxes},
-  If[Length[rows]<=3,Return[With[{shown=readableScalars[expr]},MakeBoxes[shown,form]]]];
+  If[Length[rows]<=3,Return[With[{shown=readableTraces[expr]},MakeBoxes[shown,form]]]];
   boxes=({signedCoefficientBoxes[#[[1]],form],With[{monomial=#[[2]]},MakeBoxes[monomial,form]]}& /@ rows);
   GridBox[Prepend[boxes,{StyleBox["Coefficient",FontWeight->"Bold"],StyleBox["Monomial",FontWeight->"Bold"]}],
     GridBoxAlignment->{"Columns"->{Right,Left}},
@@ -259,28 +266,18 @@ ReduceAmplitude[expr_,cat_Association,OptionsPattern[]] := Catch[Module[
   If[missing=!={},Throw[Failure["CoverageGap",<|"UncoveredMonomials"->missing[[All,1]],
     "MessageTemplate"->"Prepare these complete contraction contexts offline; absence of a match does not prove irreducibility."|>],"TensorReduction"]];
   While[Length[pending]>0,
-    degree=Max[monDegree[#[[1]]]& /@ Values[pending]];
-    Do[untouched=<||>;
-      While[Length[keys=Select[Keys[pending],monDegree[pending[#][[1]]]==degree&]]>0,
-        k=Last[Sort[keys,lexLess[orderKey[pending[#1][[1]],bound],orderKey[pending[#2][[1]],bound]]&]];
-        {m,coefficient}=pending[k];
-        actions=Select[cat["Index"][k]["Actions"],#["Group"]==group&];
-        If[actions==={},AssociateTo[untouched,k->pending[k]];KeyDropFrom[pending,k];Continue[]];
+    k=Last[Sort[Keys[pending],lexLess[orderKey[pending[#1][[1]],bound],orderKey[pending[#2][[1]],bound]]&]];
+    {m,coefficient}=pending[k];degree=monDegree[m];actions=cat["Index"][k]["Actions"];
+    If[actions==={},AssociateTo[out,k->pending[k]];KeyDropFrom[pending,k];Continue[]];
         a=First[actions];head=a["HeadCoefficient"];
         If[!AllTrue[Values[KeyDrop[a["Identity"],k]],lexLess[orderKey[#[[1]],bound],orderKey[m,bound]]&],
           Throw[Failure["NonDecreasingReplacement",<||>],"TensorReduction"]];
         If[!NumberQ[head],AppendTo[conditions,head!=0]];
         count++;If[count>OptionValue[MaximumReductionSteps],Throw[Failure["StepLimit",<|"Steps"->count-1|>],"TensorReduction"]];
         If[TrueQ[OptionValue[ReductionTrace]],AppendTo[steps,<|"InputMonomial"->m,"Coefficient"->coefficient,
-          "Degree"->degree,"Group"->group,"Source"->a["Source"],"Identity"->rowExpression[a["Identity"]]|>]];
-        Do[pending=rowAdd[pending,t[[1]],-coefficient t[[2]]/head],{t,Values[a["Identity"]]}]
-      ];
-      Do[pending=rowAdd[pending,t[[1]],t[[2]]],{t,Values[untouched]}];
-      AppendTo[stages,{degree,group,count}],{group,{1,2}}];
-    keys=Select[Keys[pending],monDegree[pending[#][[1]]]==degree&];
-    If[AnyTrue[keys,AnyTrue[cat["Index"][#]["Actions"],#["Group"]==1&]&],
-      Throw[Failure["StageCoverageGap",<|"Degree"->degree,"PartialExpression"->rowExpression[pending]+rowExpression[out]|>],"TensorReduction"]];
-    Do[AssociateTo[out,k->pending[k]];KeyDropFrom[pending,k],{k,keys}]
+          "Degree"->degree,"Group"->First[actions]["Group"],"Source"->a["Source"],"Identity"->rowExpression[a["Identity"]]|>]];
+        Do[pending=rowAdd[pending,t[[1]],-coefficient t[[2]]/head],{t,Values[a["Identity"]]}];
+    AppendTo[stages,{degree,a["Group"],count}]
   ];
   <|"Expression"->rowExpression[out],"Status"->"ReducedExpression",
     "UniquenessEstablished"->False,"Coverage"->"Listed full contraction contexts; frozen catalog",
@@ -347,14 +344,15 @@ LoadDefaultCatalog::data = "The bundled catalog could not be loaded from `1`. Ke
 Options[LoadRuleCatalog]={UsePreparedData->True};
 LoadRuleCatalog[file_String,OptionsPattern[]] := Module[{raw,status,path,prepared=Missing["NotLoaded"],data},
  raw=Quiet[Check[Import[file,"RawJSON"],$Failed]];
- If[!AssociationQ[raw] || Lookup[raw,"format",""]=!="MassiveTensorParents-1" || !IntegerQ[Lookup[raw,"particles",None]],Return[Failure["InvalidRuleCatalog",<||>]]];
+ If[!AssociationQ[raw] || Lookup[raw,"format",""]=!="MassiveTensorParents-2" || !IntegerQ[Lookup[raw,"particles",None]],Return[Failure["InvalidRuleCatalog",<||>]]];
  If[!MemberQ[{True,False},OptionValue[UsePreparedData]],Return[Failure["InvalidOption",<||>]]];
  path=FileNameJoin[{DirectoryName[ExpandFileName[file]],"sample_data_n"<>ToString[raw["particles"]],"PreparedApplications.json"}];
  If[TrueQ[OptionValue[UsePreparedData]] && FileExistsQ[path],
  data=Import[path,"RawJSON"];
  If[Lookup[data,"particles",None]=!=raw["particles"] || Lookup[data,"parent_sha256",""]=!=IntegerString[FileHash[file,"SHA256"],16,64],Return[Failure["PreparedParentMismatch",<|"Stored"->Lookup[data,"parent_sha256",""],"Actual"->IntegerString[FileHash[file,"SHA256"],16,64],"N"->Lookup[data,"particles",None],"ExpectedN"->raw["particles"]|>]]];
  prepared=PreparedCatalog[data];If[FailureQ[prepared],Return[prepared]]];
- $nativeParentPath=ExpandFileName[file];$nativePreparedPath=path;status=loadNativeParents[];
+ $nativeParentPath=ExpandFileName[file];$nativePreparedPath=path;status=loadNativeParents[raw];
+ If[FailureQ[status],Return[status]];
  $nativeGraphs=<||>;$nativeActions=<||>;$nativePrepared=<||>;$nativePreparedMonomials=<||>;$nativeActionSources=<||>;$nativeDerivationProofs=<||>;$persistedNativeKeys={};$traceBundledProofs=.;$DefaultCatalog=prepared;
  <|"Particles"->$nativeParticles,"Rules"->status,"PreparedDataLoaded"->AssociationQ[prepared]|>
 ];

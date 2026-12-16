@@ -1,0 +1,184 @@
+{
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "repetitions": 5,
+  "samples": {
+    "A1": [
+      {
+        "load_s": 0.010927800001809373,
+        "first_s": 0.09398830000282032,
+        "repeat_s": 0.0005896999937249348,
+        "validation_s": 0.0002682999984244816,
+        "terms": 15,
+        "first_steps": 14,
+        "repeat_steps": 14,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.010128800000529736,
+        "first_s": 0.09156649999931687,
+        "repeat_s": 0.0004838999957428314,
+        "validation_s": 0.00021320000087143853,
+        "terms": 15,
+        "first_steps": 14,
+        "repeat_steps": 14,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.010738600001786835,
+        "first_s": 0.09280909999506548,
+        "repeat_s": 0.000334399999701418,
+        "validation_s": 0.0001173999989987351,
+        "terms": 15,
+        "first_steps": 14,
+        "repeat_steps": 14,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.010952899996482302,
+        "first_s": 0.08929299999726936,
+        "repeat_s": 0.0004698999982792884,
+        "validation_s": 0.0002147999985027127,
+        "terms": 15,
+        "first_steps": 14,
+        "repeat_steps": 14,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.01029460000427207,
+        "first_s": 0.09008000000176253,
+        "repeat_s": 0.00052039999718545,
+        "validation_s": 0.00019349999638507143,
+        "terms": 15,
+        "first_steps": 14,
+        "repeat_steps": 14,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      }
+    ],
+    "A2": [
+      {
+        "load_s": 0.01055120000091847,
+        "first_s": 0.8608234999992419,
+        "repeat_s": 0.0009678999995230697,
+        "validation_s": 0.0002910999974119477,
+        "terms": 22,
+        "first_steps": 28,
+        "repeat_steps": 28,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.009976000001188368,
+        "first_s": 0.8517846999966423,
+        "repeat_s": 0.001152899996668566,
+        "validation_s": 0.00018799999816110358,
+        "terms": 22,
+        "first_steps": 28,
+        "repeat_steps": 28,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.01058280000142986,
+        "first_s": 0.8651261999984854,
+        "repeat_s": 0.0010135999982594512,
+        "validation_s": 0.00032869999995455146,
+        "terms": 22,
+        "first_steps": 28,
+        "repeat_steps": 28,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.011372000000847038,
+        "first_s": 0.8570440000039525,
+        "repeat_s": 0.0014711999974679202,
+        "validation_s": 0.000305499997921288,
+        "terms": 22,
+        "first_steps": 28,
+        "repeat_steps": 28,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      },
+      {
+        "load_s": 0.009651700005633757,
+        "first_s": 0.8564021999991382,
+        "repeat_s": 0.0009916999988490716,
+        "validation_s": 0.0002963999941130169,
+        "terms": 22,
+        "first_steps": 28,
+        "repeat_steps": 28,
+        "catalog_sha256": "827ab9296418760501cfdf07f58d2d08d07f73a1504d32a24f5e18a9a0f85922"
+      }
+    ],
+    "A3": [
+      {
+        "load_s": 0.055509099998744205,
+        "first_s": 0.23000190000311704,
+        "repeat_s": 0.0021238000044832006,
+        "validation_s": 0.0005043999990448356,
+        "terms": 31,
+        "first_steps": 44,
+        "repeat_steps": 44,
+        "catalog_sha256": "73f76475749afa67d78ac91a98063a97d295c035c902fb7aeb0139032e9f4723"
+      },
+      {
+        "load_s": 0.05518809999921359,
+        "first_s": 0.23917149999761023,
+        "repeat_s": 0.0018311000021640211,
+        "validation_s": 0.0002849999946192838,
+        "terms": 31,
+        "first_steps": 44,
+        "repeat_steps": 44,
+        "catalog_sha256": "73f76475749afa67d78ac91a98063a97d295c035c902fb7aeb0139032e9f4723"
+      },
+      {
+        "load_s": 0.053771300001244526,
+        "first_s": 0.22737860000052024,
+        "repeat_s": 0.0018169999966630712,
+        "validation_s": 0.0004267999975127168,
+        "terms": 31,
+        "first_steps": 44,
+        "repeat_steps": 44,
+        "catalog_sha256": "73f76475749afa67d78ac91a98063a97d295c035c902fb7aeb0139032e9f4723"
+      },
+      {
+        "load_s": 0.05124939999950584,
+        "first_s": 0.24270319999777712,
+        "repeat_s": 0.0019437000009929761,
+        "validation_s": 0.0004604999994626269,
+        "terms": 31,
+        "first_steps": 44,
+        "repeat_steps": 44,
+        "catalog_sha256": "73f76475749afa67d78ac91a98063a97d295c035c902fb7aeb0139032e9f4723"
+      },
+      {
+        "load_s": 0.05202860000281362,
+        "first_s": 0.23226850000355626,
+        "repeat_s": 0.0020578999974532053,
+        "validation_s": 0.0005210000017541461,
+        "terms": 31,
+        "first_steps": 44,
+        "repeat_steps": 44,
+        "catalog_sha256": "73f76475749afa67d78ac91a98063a97d295c035c902fb7aeb0139032e9f4723"
+      }
+    ]
+  },
+  "medians": {
+    "A1": {
+      "load_s": 0.010738600001786835,
+      "first_s": 0.09156649999931687,
+      "repeat_s": 0.0004838999957428314,
+      "validation_s": 0.00021320000087143853
+    },
+    "A2": {
+      "load_s": 0.01055120000091847,
+      "first_s": 0.8570440000039525,
+      "repeat_s": 0.0010135999982594512,
+      "validation_s": 0.0002963999941130169
+    },
+    "A3": {
+      "load_s": 0.053771300001244526,
+      "first_s": 0.23226850000355626,
+      "repeat_s": 0.0019437000009929761,
+      "validation_s": 0.0004604999994626269
+    }
+  }
+}
