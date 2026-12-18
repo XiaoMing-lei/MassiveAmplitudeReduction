@@ -1,5 +1,7 @@
 # Reducing Massive Scattering Amplitudes to Normal Form
 
+[Paper (PDF)](ver_4.2.pdf) | [arXiv:2611.14270](https://arxiv.org/abs/2611.14270) | [Changes since arXiv v1](CHANGES_FROM_V1.md)
+
 Start with [the Mathematica notebook](Mathematica/AmplitudeReduceExamples.nb) to inspect an amplitude reduction, [the identity catalog](Catalogs/generated_identities.pdf) to read the rules, or [the four-vector basis](FourVector/BASIS.md) to look up a basis element. The [conventions](CONVENTIONS.md) specify the spinor, trace and Young-operator normalizations.
 
 The [algorithm and validation guide](ALGORITHM.md) gives pseudocode for ordering, preparation, overlap selection and amplitude reduction. It also describes how to reproduce the independent rank tests at five and six points.
@@ -134,9 +136,9 @@ python Python/source/four_vector_p_basis.py --directory runs/v4 --out runs/p_bas
 
 ### Adjoint operators in Table III
 
-**Counting.** Table II gives cumulative multiplicities for \(D=0,\ D\le2,\ D\le4\), with dimensions \(4,60,201\). The [p-basis file](FourVector/p_basis.json) stores the increments under `multiplicities_by_new_derivative_order`. Subtracting consecutive rows of Table II gives the increments at two and four derivatives. Each pair of kinematic and internal multiplets of the same Young shape gives one invariant under simultaneous permutations. In the column order of Table II the internal multiplicities for \(SU(2)\), \(SU(3)\) and \(SU(N)\) with \(N\ge4\) are \((1,0,1,0,0)\), \((1,0,2,1,0)\) and \((2,0,2,1,0)\), respectively. Their dot products with the kinematic increments give Table III. At \(D=4\) and \(N\ge4\), for example, \((9,14,19,15,7)\cdot(2,0,2,1,0)=71\).
+**Counting.** The code and notes use \(D\) for the derivative order \(n_D\) in the paper. Table II gives cumulative multiplicities for \(D=0,\ D\le2,\ D\le4\), with dimensions \(4,60,201\). The [p-basis file](FourVector/p_basis.json) stores the increments under `multiplicities_by_new_derivative_order`. Subtracting consecutive rows of Table II gives the increments at two and four derivatives. Each pair of kinematic and internal multiplets of the same Young shape gives one invariant under simultaneous permutations. In the column order of Table II the internal multiplicities for \(SU(2)\), \(SU(3)\) and \(SU(N)\) with \(N\ge4\) are \((1,0,1,0,0)\), \((1,0,2,1,0)\) and \((2,0,2,1,0)\), respectively. Their dot products with the kinematic increments give Table III. At \(D=4\) and \(N\ge4\), for example, \((9,14,19,15,7)\cdot(2,0,2,1,0)=71\).
 
-**Construction.** Use the first vector of each entry in `multiplets` with a shape in the table below. Its coordinates refer to the [kinematic basis](FourVector/basis.json) at unit mass. Apply the same row-filled Young symmetrizer to each indicated internal seed, using the conventions of Eqs. (E4) and (E7). Sum the product over all 24 simultaneous permutations and divide by 24. Each choice of kinematic copy and seed gives one operator amplitude. Overall nonzero factors can be dropped.
+**Construction.** Use the first vector of each entry in `multiplets` with a shape in the table below. Its coordinates refer to the [kinematic basis](FourVector/basis.json) at unit mass. Apply the same row-filled Young symmetrizer to each indicated internal seed, as in Eq. (E2). Sum the product over all 24 simultaneous permutations and divide by 24 as in Eq. (E6). Each choice of kinematic copy and seed gives one operator amplitude. Overall nonzero factors can be dropped.
 
 | Shape | \(SU(2)\) | \(SU(3)\) | \(SU(N)\), \(N\ge4\) |
 |---|---|---|---|
@@ -152,7 +154,7 @@ python Python/check_bose.py
 
 ## Rank checks and benchmarks
 
-The [on-shell certificate](FourVector/physical_validation_certificate.json) gives a nonzero minor with determinant 566,269 modulo 1,000,003 at generic masses. The [replay](FourVector/fixed_slots_replay.json) records both enumerations and the independent generic- and equal-mass checks. The [finite-sector certificates](Catalogs/finite_checks) cover bracket degree six at three points and four at four points. At five and six points we checked all distinct label assignments for eight spin combinations, with bracket degree bounds of four or five. The [algorithm guide](ALGORITHM.md) lists the combinations and explains the spanning and rank tests for all 1,021 labeled assignments. These tests are performed once per sector, independently of individual reductions.
+The [on-shell certificate](FourVector/physical_validation_certificate.json) gives a nonzero minor with determinant 566,269 modulo 1,000,003 at generic masses. The [replay](FourVector/fixed_slots_replay.json) records both enumerations and the independent generic- and equal-mass checks. The [three-point check](Catalogs/finite_checks/n3_d6.json) covers \(d\le 6\). The [four-point check](Catalogs/finite_checks/n4_d5_rank.json) and its [replay](Catalogs/finite_checks/n4_d5_audit.json) cover \(d\le 5\). At five and six points we checked all distinct label assignments for eight spin combinations, with bracket degree bounds of four or five. The [algorithm guide](ALGORITHM.md) lists the combinations and explains the spanning and rank tests for all 1,219 labeled assignments. These tests are performed once per sector, independently of individual reductions.
 
 | Legs | Labeled assignments | Inputs | Terminal columns | Sum of ranks | Generated rules used |
 |---:|---:|---:|---:|---:|---:|
@@ -163,7 +165,7 @@ The totals sum separate tests for each labeled assignment. The [five-point recor
 
 ~~~sh
 python Python/source/certify_three_point_window.py Catalogs/n3_d6.json n3_check.json --degree 6
-python Python/source/check_four_point_terminal_rank.py --catalog Catalogs/n4_d8.json --degree 4 --audit-against Catalogs/finite_checks/n4_d4_rank.json --out n4_check.json
+python Python/source/check_four_point_terminal_rank.py --catalog Catalogs/n4_d8.json --degree 5 --audit-against Catalogs/finite_checks/n4_d5_rank.json --out n4_check.json
 python Python/check_higher_point.py --n 5
 python Python/check_higher_point.py --n 6
 ~~~
@@ -175,6 +177,6 @@ python Python/source/compare_generic_mass_sampling.py --out generic_mass_samplin
 python Python/source/time_examples.py --case A1
 ~~~
 
-The timing comparison for the A1 check in the End Matter uses the [five runs](examples/generic_mass_sampling.json) of the first command. The median was 84.39 ms for symbolic reduction, including catalog loading and conversion of the result to basis labels with step recording off. The sampling code reads the existing basis before timing. Its median was 452.91 ms, including 449.63 ms for setup. Setup determines the allowed mass powers and prepares the matrices for one 201-dimensional solve and three six-dimensional solves. The driver checks all reconstructed coefficients against the symbolic result and tests the expansion at two additional mass assignments outside both timings. The [separate timing record](examples/timings.json) from the second command covers loading, first query, repeat query and validation separately.
+The [five runs](examples/generic_mass_sampling.json) of the first command compare the two methods for A1. The median was 84.39 ms for symbolic reduction, including catalog loading and conversion of the result to basis labels with step recording off. The sampling code reads the existing basis before timing. Its median was 452.91 ms, including 449.63 ms for setup. Setup determines the allowed mass powers and prepares the matrices for one 201-dimensional solve and three six-dimensional solves. The driver checks all reconstructed coefficients against the symbolic result and tests the expansion at two additional mass assignments outside both timings. The [separate timing record](examples/timings.json) from the second command covers loading, first query, repeat query and validation separately.
 
 For the [four-vector calculation](FourVector/optimized/README.md), the [measurement record](FourVector/optimized/comparison.json) gives three optimized runs and a separate check of all 39,945 inputs. Median times for the 13,107 inputs were 1.88 s for enumeration, 0.040 s for initialization, 58.53 s for lookup and 1.61 s for substitution. The median of 66.89 s through projection also includes the additional permutation images, group law and rank checks. The [independence check](FourVector/independence.json), candidate maps, reduction benchmarks and example timings use the distributed catalogs. The [construction log](Catalogs/table_I_unbounded.json) retains the archive digests of the original runs.

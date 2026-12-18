@@ -16,7 +16,7 @@ $$
 \langle\boldsymbol{i}|p_i|\boldsymbol{i}]=-m_i^2 E .
 $$
 
-For comparison, [Durieux et al., Eqs. (A.6), (A.8) and (A.13)–(A.14)](https://arxiv.org/pdf/1909.10551#page=33) use opposite signs for the two same-leg brackets with upper little-group indices. For their pure-bracket Eq. (3.30), aligning the label order and changing the sign of every angle bracket gives Eq. (4) of the paper. Expressions with momentum insertions require consistent index contractions.
+For comparison, [Durieux et al., Eqs. (A.6), (A.8) and (A.13)–(A.14)](https://arxiv.org/pdf/1909.10551#page=33) use opposite signs for the two same-leg brackets with upper little-group indices. For their pure-bracket Eq. (3.30), aligning the label order and changing the sign of every angle bracket gives Eq. (7) of the paper. Expressions with momentum insertions require consistent index contractions.
 
 ## Scalar products
 
@@ -40,7 +40,7 @@ $$
 
 where \(h_\lambda\) is the product of hook lengths. The row sum acts first. The integer implementation can omit the common positive normalization when selecting independent columns. It relabels a retained column for each standard tableau, clears denominators and divides by the positive greatest common divisor of the resulting integer coefficients. These are the primitive vectors recorded in [p_basis.json](FourVector/p_basis.json). Coordinates use one-based positions in [basis.json](FourVector/basis.json), with the common mass set to one.
 
-For the fully symmetric shape the first vector stored is \(2\mathcal{B}_{15}-\mathcal{B}_{16}-\mathcal{B}_{28}+2\mathcal{B}_{29}=3\mathcal Y_{[4]}\mathcal{B}_{15}\). For the shape \([2,2]\) the first is \(\mathcal{B}_{16}+\mathcal{B}_{28}-\mathcal{B}_{29}=\tfrac32\mathcal Y_{[2,2]}\mathcal{B}_{15}\). For both shapes this rescaling is applied only when recording basis vectors. The End Matter defines the normalized Young symmetrizers used here.
+For the fully symmetric shape the first vector stored is \(2\mathcal{B}_{15}-\mathcal{B}_{16}-\mathcal{B}_{28}+2\mathcal{B}_{29}=3\mathcal Y_{[4]}\mathcal{B}_{15}\). For the shape \([2,2]\) the first is \(\mathcal{B}_{16}+\mathcal{B}_{28}-\mathcal{B}_{29}=\tfrac32\mathcal Y_{[2,2]}\mathcal{B}_{15}\). For both shapes this rescaling is applied only when recording basis vectors. The End Matter denotes the Young diagram by \(\mu\) and uses the same normalization.
 
 ## Reproduction
 
@@ -51,4 +51,4 @@ python Python/check_signs.py
 python Python/check_young.py
 ~~~
 
-The first script uses exact rational matrices to test same-leg brackets, momentum conservation, the two Schouten reductions and Eq. (4) on 27 spin projections, and two- and four-momentum traces. The second reconstructs the permutation matrices from the complete map and checks the example for \(\mathcal{B}_{97}\), both Young projections given above and all five idempotents. Their traces are \(14,20,28,20,11\) as in the last row of Table II.
+The first script uses exact rational matrices to test same-leg brackets, momentum conservation, the two Schouten reductions and Eq. (7) on 27 spin projections, and two- and four-momentum traces. The second reconstructs the permutation matrices from the complete map and checks the example for \(\mathcal{B}_{97}\), both Young projections given above and all five idempotents. Their traces are \(14,20,28,20,11\) as in the last row of Table II.

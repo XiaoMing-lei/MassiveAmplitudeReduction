@@ -39,7 +39,7 @@ m_3\mathcal B_{28}+m_2\mathcal B_{30}+m_1\mathcal B_{31}
 +m_4\mathcal B_{49}-\mathcal B_{81}-\mathcal B_{96}.
 $$
 
-The input has two derivatives and \(\mathcal B_{28}\) has none. The permutation acts within the same mass assignment when all masses are equal. Setting \(m_1=m_2=m_3=m_4=m\) gives Eq. (16) of the paper. Equation (E3) keeps the four masses independent. The stored permutation matrices use \(m=1\).
+The input has two derivatives and \(\mathcal B_{28}\) has none. The permutation acts within the same mass assignment when all masses are equal. Setting \(m_1=m_2=m_3=m_4=m\) gives Eq. (19) of the paper. Equation (E3) keeps the four masses independent. The stored permutation matrices use \(m=1\).
 
 ## Reproduction
 

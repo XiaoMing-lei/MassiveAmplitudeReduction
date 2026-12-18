@@ -24,7 +24,7 @@ prepare(F, x, embedding):
     solve for x and retain the elimination record
 ~~~
 
-The first two entries of the key define a layer. In U use graded reverse lexicographic order with Eq. (2) of the paper. In C compare the histograms of factor lengths from longest down, then the negative trace counts, then the sorted factor keys at each length. Factor keys compare type, unbolded product, labels and chiralities. For ordered slots use their incidences to resolve a remaining tie. See [ssyt_order.py](Python/source/ssyt_order.py) and the End Matter.
+The first two entries of the key define a layer. In U use graded reverse lexicographic order with Eq. (5) of the paper. In C compare the histograms of factor lengths from longest down, then the negative trace counts, then the sorted factor keys at each length. Factor keys compare type, unbolded product, labels and chiralities. For ordered slots use their incidences to resolve a remaining tie. See [ssyt_order.py](Python/source/ssyt_order.py) and the End Matter.
 
 The original momentum identity has one prescribed head. Other identities admit their highest-layer terms as possible matches. A match must preserve the contractions on the selected bracket copies. A preparation cannot depend on the step it is meant to justify. If the protected monomial disappears, another placement of the same rule or a different sequence of reductions may work. A monomial is irreducible when it admits no direct or prepared replacement. Eliminating larger terms is a search for a decreasing identity. A provisional match never licenses a replacement by itself.
 
@@ -50,7 +50,7 @@ while work remains at the lowest pending degree:
     queue pairs involving new and changed rules
 ~~~
 
-The leading-layer equality is Eq. (E1) of the paper. Write the monic identities as \(h-P\) and \(h-Q\). If a term in the layer of \(h\) survives subtraction, the routine skips that subtraction at \(h\). Interchange the identities if necessary so that the largest surviving term \(x\) occurs in \(P\). If we can protect \(x\) in the first identity and use \(h\to Q\) there, we obtain \(Q-P\) with leading monomial \(x\), as in Fig. 3(a). After further contractions the surviving terms can cancel or become reducible to lower layers.
+Fig. 3(b) and Eq. (18) illustrate cancellation of the entire leading layer. Write the monic identities as \(h-P\) and \(h-Q\). If a term in the layer of \(h\) survives subtraction, the routine skips that subtraction at \(h\). Interchange the identities if necessary so that the largest surviving term \(x\) occurs in \(P\). If we can protect \(x\) in the first identity and use \(h\to Q\) there, we obtain \(Q-P\) with leading monomial \(x\), as in Fig. 3(a). After further contractions the surviving terms can cancel or become reducible to lower layers.
 
 An empty queue means that the scheduled comparisons have finished. The [six-point counters](Catalogs/n6_construction_result.json) record 2,205 occasions on which no reference with a matching leading layer was found. These events include the first member of each class and need not produce independent remainders.
 
@@ -77,7 +77,7 @@ Each accepted substitution replaces the pivot by strictly smaller monomials. Onl
 | Legs | Maximum bracket degree | Labeled spin assignments | Inputs | Terminal columns | Sum of ranks |
 |---:|---:|---:|---:|---:|---:|
 | 3 | 6 | 150 | 15,878 | 1,098 | 1,098 |
-| 4 | 4 | 199 | 8,279 | 3,048 | 3,048 |
+| 4 | 5 | 397 | 56,663 | 11,620 | 11,620 |
 | 5 | 4 | 91 | 19,876 | 5,502 | 5,502 |
 | 5 | 5 | 80 | 61,360 | 16,120 | 16,120 |
 | 6 | 4 | 201 | 65,471 | 21,620 | 21,620 |
@@ -106,9 +106,9 @@ For example, two spin-1/2 particles, two vectors and one scalar give \(5!/(2!2!)
 
 At fixed spins we pair free spinors in every possible way and distribute the remaining bracket degree among alternating chains and traces. Traces of length four with a repeated label reduce to masses and shorter traces. Traces of length six exceed these bounds.
 
-For each reducible input the script selects one admissible replacement. It checks that the pivot is nonzero and every output belongs to the same list and lies strictly below the input. This gives one triangular relation per reducible monomial. By induction every input is a linear combination of terminal monomials. The script also evaluates each selected relation at three on-shell points as a consistency check. The identities themselves follow from the catalog derivations. The separate rank test below certifies independence.
+For each reducible input the script selects one admissible replacement. It checks that the pivot is nonzero and every output belongs to the same list and lies strictly below the input. This gives one triangular relation per reducible monomial. By induction every input is a linear combination of terminal monomials. At five and six points the script also evaluates each selected relation at three on-shell points as a consistency check. The identities themselves follow from the catalog derivations. The separate rank test below certifies independence.
 
-All 20 five-point and all 39 six-point generated rules occur among the selected replacements. The counts in `selected_parents` record applications of each parent as the selected rule. Changing the order of testing can select a different admissible rule. The 1,021 labeled spin assignments in the table cover the stated degree ranges. The independence test certifies uniqueness in each such sector at generic masses. Exhausting the queue alone does not prove coverage under arbitrary further contractions.
+All 20 five-point and all 39 six-point generated rules occur among the selected replacements. The counts in `selected_parents` record applications of each parent as the selected rule. Changing the order of testing can select a different admissible rule. The 1,219 labeled spin assignments in the table cover the stated degree ranges. The independence test certifies uniqueness in each such sector at generic masses. Exhausting the queue alone does not prove coverage under arbitrary further contractions.
 
 ### On-shell rank
 
@@ -128,4 +128,4 @@ python Python/check_higher_point.py --n 5
 python Python/check_higher_point.py --n 6
 ~~~
 
-The [three-point](Catalogs/finite_checks/n3_d6.json) and [four-point](Catalogs/finite_checks/n4_d4_rank.json) checks and the four-vector calculation through four derivatives are independent tests. For the latter, [the mass grading](FourVector/MASS_GRADING.md) ensures that the derivative window is closed. Once all terminal columns in a closed window are independent, two legal reductions of the same amplitude must give identical coordinates, since their difference lies in the kernel of a full-column-rank evaluation matrix.
+The [three-point check](Catalogs/finite_checks/n3_d6.json) covers \(d\le6\). The [four-point check](Catalogs/finite_checks/n4_d5_rank.json) and its [independent replay](Catalogs/finite_checks/n4_d5_audit.json) cover \(d\le5\). The 397 four-point assignments include all 199 from the [earlier check](Catalogs/finite_checks/n4_d4_rank.json) through \(d=4\). The four-vector sector contains 108 irreducible monomials through \(d=5\). The separate four-vector calculation through \(D=4\) includes all 201 basis elements. In that calculation, [the mass grading](FourVector/MASS_GRADING.md) ensures that the derivative window is closed. Once all terminal columns in a closed window are independent, two legal reductions of the same amplitude must give identical coordinates, since their difference lies in the kernel of a full-column-rank evaluation matrix.
